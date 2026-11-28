@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import type { ReactNode, Ref } from 'react';
+import type { ComponentRef, ReactNode, Ref } from 'react';
 import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useCurrentLocation, type CurrentLocation } from '@/hooks/use-current-location';
@@ -21,7 +21,7 @@ export function EmergencyScreen({
   help?: boolean;
   /** Emergency type whose contacts "Call for Help" should show; all contacts when omitted. */
   emergency?: string;
-  scrollRef?: Ref<ScrollView>;
+  scrollRef?: Ref<ComponentRef<typeof ScrollView>>;
 }) {
   return (
     <SafeAreaView style={ui.safe}>

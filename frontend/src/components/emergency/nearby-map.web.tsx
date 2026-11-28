@@ -1,6 +1,6 @@
 import type { Map as LeafletMap } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { useEffect, useRef, type ComponentProps } from 'react';
+import { useEffect, useRef, type ComponentProps, type ComponentRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { NearbyMap as NativeNearbyMap } from './nearby-map';
 
@@ -18,7 +18,7 @@ type Props = ComponentProps<typeof NativeNearbyMap>;
  * "output": "static") where there is no window, so it is only loaded in the browser, inside the effect.
  */
 export function NearbyMap({ onSelect, ...props }: Props) {
-  const container = useRef<View>(null);
+  const container = useRef<ComponentRef<typeof View>>(null);
   const select = useRef(onSelect);
   useEffect(() => {
     select.current = onSelect;

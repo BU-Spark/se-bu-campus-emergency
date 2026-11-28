@@ -1,5 +1,5 @@
 import { useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { DirectionsLink } from '@/components/emergency/contact-card';
 import { DataState, EmergencyScreen, ui } from '@/components/emergency/screen';
@@ -100,7 +100,7 @@ function AedDirectory({ buildingId }: { buildingId?: string }) {
   const query = useAedBuildings();
   const location = useCurrentLocation();
   const { building: selectedBuilding } = useSelectedBuilding();
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const scrollFrame = useRef<ReturnType<typeof requestAnimationFrame> | undefined>(undefined);
   const didScroll = useRef(false);
   useEffect(
