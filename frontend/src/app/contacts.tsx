@@ -7,7 +7,6 @@ import { DataState, EmergencyScreen, ui } from '@/components/emergency/screen';
 import { useCurrentLocation } from '@/hooks/use-current-location';
 import { useContacts, useEmergencyTypes } from '@/hooks/use-emergency-data';
 import type { Campus } from '@/lib/campus';
-import { contactCampus, useSelectedBuilding } from '@/hooks/use-selected-building';
 
 const campusTabs = [
   ['CRC', 'Charles River Campus'],
@@ -21,12 +20,11 @@ export default function ContactsScreen() {
   const query = useContacts();
   const types = useEmergencyTypes();
   const location = useCurrentLocation();
-  const { building } = useSelectedBuilding();
   const [chosenCampus, setChosenCampus] = useState<Campus>();
   const [showAll, setShowAll] = useState(false);
   const { requestCall, confirmation } = useCallConfirmation();
   // Until the user picks a campus, follow the one their location is on.
-  const detectedCampus = contactCampus(building, location.status === 'ready' ? location.campus : undefined);
+  const detectedCampus = location.status === 'ready' ? location.campus : undefined;
   const campus = chosenCampus ?? detectedCampus ?? 'CRC';
   const all = query.data ?? [];
   const forEmergency = emergency && !showAll ? all.filter((contact) => contact.emergencies.includes(emergency)) : [];
@@ -37,20 +35,13 @@ export default function ContactsScreen() {
     .filter((contact) => contact.campus === campus || contact.campus === 'ALL')
     .sort((a, b) => a.sort_order - b.sort_order);
   return (
-    <EmergencyScreen back help={false}>
-      <Text accessibilityRole="header" style={ui.title}>
-        {filtered && emergencyName ? `${emergencyName} Contacts` : 'Emergency Contacts'}
-      </Text>
+    <EmergencyScreen
+      title={filtered && emergencyName ? `${emergencyName} Contacts` : 'Emergency Contacts'}
+      help={false}
+    >
       <Text style={[ui.subtitle, styles.intro]}>
         {filtered ? 'Numbers to call for this emergency. ' : ''}Choose your campus, then tap a contact.
-        {!chosenCampus && detectedCampus
-          ? building
-            ? ' Campus selected from your building.'
-            : ' Campus selected from your location.'
-          : ''}
-        {building?.campus === 'FEN'
-          ? ' Fenway-specific contacts are not supplied. Choose the relevant campus or use the shared contacts.'
-          : ''}
+        {!chosenCampus && detectedCampus ? ' Campus selected from your location.' : ''}
       </Text>
       <View style={styles.tabs}>
         {campusTabs.map(([value, label]) => (
@@ -84,11 +75,25 @@ export default function ContactsScreen() {
 }
 const styles = StyleSheet.create({
   intro: { textAlign: 'left', marginBottom: 20 },
-  tabs: { flexDirection: 'row', borderRadius: 8, overflow: 'hidden', backgroundColor: '#e1e4e5', marginBottom: 20 },
-  tab: { flex: 1, padding: 12, minHeight: 50, justifyContent: 'center' },
-  activeTab: { backgroundColor: '#a62b36' },
-  tabText: { color: '#363230', textAlign: 'center', fontWeight: '600', fontSize: 14 },
+  tabs: {
+    flexDirection: 'row',
+    gap: 4,
+    padding: 4,
+    borderRadius: 14,
+    backgroundColor: '#e5e7eb',
+    marginBottom: 20,
+  },
+  tab: {
+    flex: 1,
+    paddingHorizontal: 8,
+    paddingVertical: 10,
+    minHeight: 44,
+    borderRadius: 10,
+    justifyContent: 'center',
+  },
+  activeTab: { backgroundColor: '#cc0000' },
+  tabText: { color: '#374151', textAlign: 'center', fontWeight: '600', fontSize: 14 },
   activeTabText: { color: '#fff' },
   showAll: { alignSelf: 'center', minHeight: 48, justifyContent: 'center', paddingHorizontal: 20, marginTop: 4 },
-  showAllText: { color: '#286b9c', fontSize: 16, fontWeight: '700', textDecorationLine: 'underline' },
+  showAllText: { color: '#1d4ed8', fontSize: 16, fontWeight: '700', textDecorationLine: 'underline' },
 });

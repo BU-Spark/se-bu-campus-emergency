@@ -88,8 +88,8 @@ it('opens the AED finder from the step that links to it', async () => {
   jest.mocked(useLocalSearchParams).mockReturnValue({ id: 'medical' });
   jest.mocked(useGuidanceSteps).mockReturnValue(ready([step(1, null), step(2, '/aeds')]));
   await render(<GuidanceScreen />);
-  expect(screen.getAllByRole('button', { name: 'FIND AN AED' })).toHaveLength(1);
-  await fireEvent.press(screen.getByRole('button', { name: 'FIND AN AED' }));
+  expect(screen.getAllByRole('button', { name: 'Find an AED' })).toHaveLength(1);
+  await fireEvent.press(screen.getByRole('button', { name: 'Find an AED' }));
   expect(router.push).toHaveBeenCalledWith('/aeds');
 });
 
@@ -97,7 +97,7 @@ it('ignores step links to unknown screens', async () => {
   jest.mocked(useLocalSearchParams).mockReturnValue({ id: 'fire' });
   jest.mocked(useGuidanceSteps).mockReturnValue(ready([step(1, '/unknown')]));
   await render(<GuidanceScreen />);
-  expect(screen.queryByRole('button', { name: 'FIND AN AED' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Find an AED' })).toBeNull();
 });
 
 it('offers directions to a building once it is opened', async () => {
@@ -199,29 +199,12 @@ it('clears old filters and expands the new building when the map destination cha
   expect(screen.getByText('Outside the elevators')).toBeTruthy();
 });
 
-it('shows the Non BU building and its source AED details in its own tab', async () => {
-  jest.mocked(useAedBuildings).mockReturnValue(
-    ready([
-      ...buildings,
-      {
-        id: '649',
-        name: '677 Beacon Street',
-        address: '677 Beacon Street',
-        campus: 'Non BU',
-        latitude: null,
-        longitude: null,
-        aeds: [{ id: '649-01-180', floor: '01', room: '180', location_note: 'Main lobby', sort_order: 1 }],
-      },
-    ])
-  );
-  jest.mocked(useCurrentLocation).mockReturnValue(located('CRC', 42.3505, -71.1157));
+it('only offers the three BU campuses', async () => {
   await render(<AedScreen />);
-  expect(screen.queryByText('677 Beacon Street')).toBeNull();
-  await fireEvent.press(screen.getByRole('tab', { name: 'Non BU' }));
-  await fireEvent.changeText(screen.getByLabelText('Search buildings'), '677 Beacon');
-  await fireEvent.press(screen.getByRole('button', { name: '677 Beacon Street, 1 AED' }));
-  expect(screen.getByText('Main lobby')).toBeTruthy();
-  expect(screen.getByText('Floor 1 · Room 180')).toBeTruthy();
+  expect(screen.getByRole('tab', { name: 'Charles River' })).toBeTruthy();
+  expect(screen.getByRole('tab', { name: 'Fenway' })).toBeTruthy();
+  expect(screen.getByRole('tab', { name: 'Medical' })).toBeTruthy();
+  expect(screen.getAllByRole('tab')).toHaveLength(3);
 });
 
 it('keeps MET searchable without coordinates and distinguishes missing AED data from no AEDs', async () => {

@@ -8,9 +8,9 @@ import { fileURLToPath } from 'node:url';
 export const supabaseDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'supabase');
 const csvPath = join(supabaseDir, 'data', 'aed-list.csv');
 
-// Preserve the spreadsheet's Non BU classification rather than assigning a BU campus.
-// Unknown site codes are still skipped and reported.
-const campusBySite = { CRC: 'CRC', FEN: 'FEN', BUMC: 'MED', 'Non BU': 'Non BU' };
+// Site codes in the spreadsheet → campus codes used by the app. Rows with other codes (e.g. 'Non BU')
+// are skipped and reported, so they can be checked with the client before being shown.
+const campusBySite = { CRC: 'CRC', FEN: 'FEN', BUMC: 'MED' };
 
 /** Minimal RFC 4180 CSV parser (handles quoted fields, escaped quotes, and commas inside quotes). */
 function parseCsv(text) {

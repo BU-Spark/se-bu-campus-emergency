@@ -95,7 +95,7 @@ function popup(place: Props['places'][number], onPress: () => void): HTMLElement
   const button = document.createElement('button');
   button.textContent = 'View AEDs';
   button.style.cssText =
-    'margin-top:8px;padding:6px 12px;border:0;border-radius:6px;background:#2d2926;color:#fff;font-weight:600;cursor:pointer';
+    'margin-top:8px;padding:6px 12px;border:0;border-radius:6px;background:#111827;color:#fff;font-weight:600;cursor:pointer';
   button.addEventListener('click', onPress);
   element.append(button);
   return element;
