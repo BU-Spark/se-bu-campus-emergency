@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { EmergencyIcon, emergencyPresentation } from '@/components/emergency/icon';
 import { DataState, EmergencyScreen, ui } from '@/components/emergency/screen';
-import { useEmergencyTypes, useGuidanceSteps } from '@/hooks/use-emergency-data';
+import { useGuidanceSteps } from '@/hooks/use-emergency-data';
 import type { GuidanceStep } from '@/services/emergency-data';
 
 function StepCard({ step, number, color }: { step: GuidanceStep; number: number; color: string }) {
@@ -33,9 +33,9 @@ export default function GuidanceScreen() {
   const params = useLocalSearchParams<{ id: string | string[] }>();
   const id = (Array.isArray(params.id) ? params.id[0] : params.id) ?? '';
   const query = useGuidanceSteps(id);
-  const types = useEmergencyTypes();
   const presentation = emergencyPresentation(id);
-  const name = types.data?.find((type) => type.id === id)?.name ?? presentation.label ?? 'Emergency guidance';
+  // The local presentation already supplies the category label; no second request is needed.
+  const name = presentation.label ?? 'Emergency guidance';
   const steps = [...(query.data ?? [])].sort((a, b) => a.step_order - b.step_order);
   // step_order is the order across the whole emergency; the number shown restarts at each section, so
   // "Active Shooter" reads Run 1, Hide 2, Fight 3 rather than 5, 6, 7.

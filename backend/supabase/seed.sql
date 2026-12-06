@@ -8,7 +8,20 @@
 --     as the contact's name (Facilities, BU Public Safety (BUPD), ROHP).
 --   * Spelling errors in the source ("unkown", "utilites") are corrected.
 --
--- The script is idempotent: re-running it updates existing rows instead of failing.
+-- Replace this source's reference dataset atomically, including rows removed from the source.
+-- Other sources are left untouched. Guidance IDs are generated again on every run;
+-- any seed-managed links to those IDs must be recreated later in this transaction.
+begin;
+
+delete from public.guidance_steps
+where emergency_type_id in (
+  select id from public.emergency_types
+  where source_url = 'https://www.bu.edu/ehs/files/2020/04/EHS-emergency-instructions-final.pdf'
+);
+delete from public.emergency_types
+where source_url = 'https://www.bu.edu/ehs/files/2020/04/EHS-emergency-instructions-final.pdf';
+delete from public.contacts
+where source_url = 'https://www.bu.edu/ehs/files/2020/04/EHS-emergency-instructions-final.pdf';
 
 -- ---------------------------------------------------------------------------
 -- Emergency types (order matches the Figma dashboard)
@@ -115,3 +128,5 @@ on conflict (id) do update set
   campus      = excluded.campus,
   sort_order  = excluded.sort_order,
   source_url  = excluded.source_url;
+
+commit;
