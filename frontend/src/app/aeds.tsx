@@ -27,7 +27,8 @@ function AedRow({ aed }: { aed: Aed }) {
     <View style={styles.aed}>
       <Text style={styles.note}>{aed.location_note}</Text>
       <Text style={styles.detail}>
-        {formatFloor(aed.floor)} · Room {aed.room}
+        {formatFloor(aed.floor)}
+        {aed.room ? ` · Room ${aed.room}` : ''}
       </Text>
     </View>
   );

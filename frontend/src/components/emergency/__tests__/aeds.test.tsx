@@ -122,6 +122,35 @@ it('lists buildings for the Charles River Campus and expands to show AED locatio
   expect(screen.getByText('Basement · Room B02')).toBeTruthy();
 });
 
+it('leaves out the room when an AED has no room number', async () => {
+  jest.mocked(useAedBuildings).mockReturnValue(
+    ready([
+      {
+        id: 'met-1010-commonwealth',
+        name: 'Metropolitan College (MET)',
+        address: '1010 Commonwealth Avenue',
+        campus: 'CRC',
+        latitude: 42.351332,
+        longitude: -71.120843,
+        aeds: [
+          {
+            id: 'met-1010-commonwealth-01',
+            floor: '01',
+            room: '',
+            location_note: 'First floor lobby by the elevator',
+            sort_order: 1,
+          },
+        ],
+      },
+    ])
+  );
+  await render(<AedScreen />);
+  await fireEvent.press(screen.getByRole('button', { name: /Metropolitan College/ }));
+  expect(screen.getByText('First floor lobby by the elevator')).toBeTruthy();
+  expect(screen.getByText('Floor 1')).toBeTruthy();
+  expect(screen.queryByText(/Room/)).toBeNull();
+});
+
 it('selects the campus from the user location, and lets the user change it', async () => {
   jest.mocked(useCurrentLocation).mockReturnValue(located('MED'));
   await render(<AedScreen />);
