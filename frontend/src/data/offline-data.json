@@ -1,0 +1,2305 @@
+{
+  "generatedAt": "2026-12-06T15:17:04.186Z",
+  "emergencyTypes": [
+    {
+      "id": "fire",
+      "name": "Fire",
+      "sort_order": 1
+    },
+    {
+      "id": "medical",
+      "name": "Medical Emergencies",
+      "sort_order": 2
+    },
+    {
+      "id": "hazardous-spill",
+      "name": "Hazardous Materials / Spill",
+      "sort_order": 3
+    },
+    {
+      "id": "violence",
+      "name": "Violence",
+      "sort_order": 4
+    },
+    {
+      "id": "suspicious-package",
+      "name": "Suspicious Package / Bomb Threat",
+      "sort_order": 5
+    },
+    {
+      "id": "utilities",
+      "name": "Utilities Failure",
+      "sort_order": 6
+    },
+    {
+      "id": "weather",
+      "name": "Extreme Weather",
+      "sort_order": 7
+    }
+  ],
+  "guidance": {
+    "fire": [
+      {
+        "id": 1,
+        "section": null,
+        "step_order": 1,
+        "title": "Remember R.A.C.E.",
+        "body": "R.A.C.E. if you detect smoke or fire: Rescue, Alert, Confine, Extinguish.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 2,
+        "section": null,
+        "step_order": 2,
+        "title": "Rescue",
+        "body": "Rescue people from scene of fire.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 3,
+        "section": null,
+        "step_order": 3,
+        "title": "Alert",
+        "body": "Alert other staff, call 911, then call BU Public Safety (BUPD) to report location and details.",
+        "link": null,
+        "contacts": [
+          {
+            "id": "911",
+            "name": "Emergency (911)",
+            "phone": "911",
+            "campus": "ALL",
+            "address": null,
+            "sort_order": 1,
+            "description": "Fire. After calling 911, also call BU Public Safety (BUPD)."
+          },
+          {
+            "id": "bupd-crc",
+            "name": "BU Public Safety (BUPD)",
+            "phone": "+16173532121",
+            "campus": "CRC",
+            "address": null,
+            "sort_order": 2,
+            "description": "Public safety and medical incidents"
+          },
+          {
+            "id": "bupd-med",
+            "name": "BU Public Safety (BUPD)",
+            "phone": "+16173584444",
+            "campus": "MED",
+            "address": null,
+            "sort_order": 3,
+            "description": "Public safety and medical incidents"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "section": null,
+        "step_order": 4,
+        "title": "Confine",
+        "body": "Confine by closing doors and windows.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 5,
+        "section": null,
+        "step_order": 5,
+        "title": "Extinguish",
+        "body": "Extinguish only if safe or to escape a large fire. Evacuate building.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 6,
+        "section": null,
+        "step_order": 6,
+        "title": "Go to rally point",
+        "body": "Report to department rally point.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 7,
+        "section": null,
+        "step_order": 7,
+        "title": "Avoid elevators",
+        "body": "Do NOT use elevators.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 8,
+        "section": null,
+        "step_order": 8,
+        "title": "Special assistance",
+        "body": "For special assistance, evacuate to nearest stairwell and notify emergency responders.",
+        "link": null,
+        "contacts": []
+      }
+    ],
+    "medical": [
+      {
+        "id": 9,
+        "section": null,
+        "step_order": 1,
+        "title": "Call for help",
+        "body": "Call BU Public Safety (BUPD) for medical assistance.",
+        "link": null,
+        "contacts": [
+          {
+            "id": "bupd-crc",
+            "name": "BU Public Safety (BUPD)",
+            "phone": "+16173532121",
+            "campus": "CRC",
+            "address": null,
+            "sort_order": 2,
+            "description": "Public safety and medical incidents"
+          },
+          {
+            "id": "bupd-med",
+            "name": "BU Public Safety (BUPD)",
+            "phone": "+16173584444",
+            "campus": "MED",
+            "address": null,
+            "sort_order": 3,
+            "description": "Public safety and medical incidents"
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "section": null,
+        "step_order": 2,
+        "title": "Find a defibrillator (AED)",
+        "body": "Tap \"Find an AED\" to see defibrillator locations by campus and building.",
+        "link": "/aeds",
+        "contacts": []
+      },
+      {
+        "id": 11,
+        "section": null,
+        "step_order": 3,
+        "title": "Minor injuries: students",
+        "body": "Students: go to Student Health Services.",
+        "link": null,
+        "contacts": [
+          {
+            "id": "student-health",
+            "name": "Student Health Services",
+            "phone": "+16173533575",
+            "campus": "CRC",
+            "address": "881 Commonwealth Ave.",
+            "sort_order": 7,
+            "description": "Minor injuries (students)"
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "section": null,
+        "step_order": 4,
+        "title": "Minor injuries: employees",
+        "body": "Employees: go to the Occupational Health Center, and report the injury to Conduent.",
+        "link": null,
+        "contacts": [
+          {
+            "id": "occupational-health",
+            "name": "Occupational Health Center",
+            "phone": "+16173536630",
+            "campus": "CRC",
+            "address": "930 Commonwealth Ave., #1200",
+            "sort_order": 8,
+            "description": "Minor injuries (employees)"
+          },
+          {
+            "id": "employee-injury",
+            "name": "Employee Injury Reporting (Conduent)",
+            "phone": "+18339512415",
+            "campus": "ALL",
+            "address": null,
+            "sort_order": 9,
+            "description": "Report employee injuries"
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "section": null,
+        "step_order": 5,
+        "title": "Lab injuries and exposures",
+        "body": "Report lab-related injuries/exposures by calling ROHP.",
+        "link": null,
+        "contacts": [
+          {
+            "id": "rohp",
+            "name": "ROHP",
+            "phone": "+16173587647",
+            "campus": "ALL",
+            "address": null,
+            "sort_order": 6,
+            "description": "Exposures and lab-related incidents"
+          }
+        ]
+      }
+    ],
+    "hazardous-spill": [
+      {
+        "id": 14,
+        "section": null,
+        "step_order": 1,
+        "title": "Notify and isolate",
+        "body": "Notify personnel and isolate the area.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 15,
+        "section": null,
+        "step_order": 2,
+        "title": "Contain",
+        "body": "Contain the spill if safe to do so.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 16,
+        "section": null,
+        "step_order": 3,
+        "title": "Protect drains",
+        "body": "Protect nearby drains.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 17,
+        "section": null,
+        "step_order": 4,
+        "title": "Report the spill",
+        "body": "Call Facilities to report the spill.",
+        "link": null,
+        "contacts": [
+          {
+            "id": "facilities-crc",
+            "name": "Facilities",
+            "phone": "+16173532105",
+            "campus": "CRC",
+            "address": null,
+            "sort_order": 4,
+            "description": "Facilities events and hazardous material spills"
+          },
+          {
+            "id": "facilities-med",
+            "name": "Facilities",
+            "phone": "+16173584144",
+            "campus": "MED",
+            "address": null,
+            "sort_order": 5,
+            "description": "Facilities events and hazardous material spills"
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "section": null,
+        "step_order": 5,
+        "title": "Do not clean up",
+        "body": "Do not attempt to clean unknown chemicals, large spills, highly hazardous spills, or any spill that could result in adverse exposure.",
+        "link": null,
+        "contacts": []
+      }
+    ],
+    "violence": [
+      {
+        "id": 19,
+        "section": "Workplace Violence",
+        "step_order": 1,
+        "title": "Secure",
+        "body": "Secure your area.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 20,
+        "section": "Workplace Violence",
+        "step_order": 2,
+        "title": "Alert",
+        "body": "Alert by calling BU Public Safety (BUPD).",
+        "link": null,
+        "contacts": [
+          {
+            "id": "bupd-crc",
+            "name": "BU Public Safety (BUPD)",
+            "phone": "+16173532121",
+            "campus": "CRC",
+            "address": null,
+            "sort_order": 2,
+            "description": "Public safety and medical incidents"
+          },
+          {
+            "id": "bupd-med",
+            "name": "BU Public Safety (BUPD)",
+            "phone": "+16173584444",
+            "campus": "MED",
+            "address": null,
+            "sort_order": 3,
+            "description": "Public safety and medical incidents"
+          }
+        ]
+      },
+      {
+        "id": 21,
+        "section": "Workplace Violence",
+        "step_order": 3,
+        "title": "Follow",
+        "body": "Follow directions of emergency responders.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 22,
+        "section": "Workplace Violence",
+        "step_order": 4,
+        "title": "Exit",
+        "body": "Exit when directed.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 23,
+        "section": "Active Shooter: Run, Hide, Fight",
+        "step_order": 5,
+        "title": "Run",
+        "body": "Escape if possible.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 24,
+        "section": "Active Shooter: Run, Hide, Fight",
+        "step_order": 6,
+        "title": "Hide",
+        "body": "Find place out of sight, lock door, barricade entrance, silence phones.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 25,
+        "section": "Active Shooter: Run, Hide, Fight",
+        "step_order": 7,
+        "title": "Fight (last resort)",
+        "body": "Act aggressively, do not hesitate.",
+        "link": null,
+        "contacts": []
+      }
+    ],
+    "suspicious-package": [
+      {
+        "id": 26,
+        "section": "Suspicious Package",
+        "step_order": 1,
+        "title": "Do not touch",
+        "body": "Do not touch or disturb object.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 27,
+        "section": "Suspicious Package",
+        "step_order": 2,
+        "title": "Call BUPD",
+        "body": "Call BU Public Safety (BUPD). Provide as much information as possible.",
+        "link": null,
+        "contacts": [
+          {
+            "id": "bupd-crc",
+            "name": "BU Public Safety (BUPD)",
+            "phone": "+16173532121",
+            "campus": "CRC",
+            "address": null,
+            "sort_order": 2,
+            "description": "Public safety and medical incidents"
+          },
+          {
+            "id": "bupd-med",
+            "name": "BU Public Safety (BUPD)",
+            "phone": "+16173584444",
+            "campus": "MED",
+            "address": null,
+            "sort_order": 3,
+            "description": "Public safety and medical incidents"
+          }
+        ]
+      },
+      {
+        "id": 28,
+        "section": "Suspicious Package",
+        "step_order": 3,
+        "title": "Prepare to evacuate",
+        "body": "Prepare to evacuate.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 29,
+        "section": "Emailed Bomb Threat",
+        "step_order": 4,
+        "title": "Keep the message open",
+        "body": "Leave the message open on your device and call BU Public Safety (BUPD).",
+        "link": null,
+        "contacts": [
+          {
+            "id": "bupd-crc",
+            "name": "BU Public Safety (BUPD)",
+            "phone": "+16173532121",
+            "campus": "CRC",
+            "address": null,
+            "sort_order": 2,
+            "description": "Public safety and medical incidents"
+          },
+          {
+            "id": "bupd-med",
+            "name": "BU Public Safety (BUPD)",
+            "phone": "+16173584444",
+            "campus": "MED",
+            "address": null,
+            "sort_order": 3,
+            "description": "Public safety and medical incidents"
+          }
+        ]
+      },
+      {
+        "id": 30,
+        "section": "Emailed Bomb Threat",
+        "step_order": 5,
+        "title": "Save the message",
+        "body": "Print, screenshot, or copy the message and subject line. Note the date and time.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 31,
+        "section": "Telephoned Bomb Threat",
+        "step_order": 6,
+        "title": "Do not hang up",
+        "body": "Remain calm and DO NOT HANG UP.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 32,
+        "section": "Telephoned Bomb Threat",
+        "step_order": 7,
+        "title": "Record the conversation",
+        "body": "Record the conversation.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 33,
+        "section": "Telephoned Bomb Threat",
+        "step_order": 8,
+        "title": "Signal other staff",
+        "body": "Signal other staff to listen and have them call BU Public Safety (BUPD).",
+        "link": null,
+        "contacts": [
+          {
+            "id": "bupd-crc",
+            "name": "BU Public Safety (BUPD)",
+            "phone": "+16173532121",
+            "campus": "CRC",
+            "address": null,
+            "sort_order": 2,
+            "description": "Public safety and medical incidents"
+          },
+          {
+            "id": "bupd-med",
+            "name": "BU Public Safety (BUPD)",
+            "phone": "+16173584444",
+            "campus": "MED",
+            "address": null,
+            "sort_order": 3,
+            "description": "Public safety and medical incidents"
+          }
+        ]
+      },
+      {
+        "id": 34,
+        "section": "Telephoned Bomb Threat",
+        "step_order": 9,
+        "title": "Write down details",
+        "body": "Write down the phone number. Record exact wording of the threat.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 35,
+        "section": "Telephoned Bomb Threat",
+        "step_order": 10,
+        "title": "Gather information",
+        "body": "Keep caller on the line and gather as much information as possible.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 36,
+        "section": "Telephoned Bomb Threat",
+        "step_order": 11,
+        "title": "Complete the checklist",
+        "body": "Fill out Bomb Threat Checklist ASAP.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 37,
+        "section": "Telephoned Bomb Threat",
+        "step_order": 12,
+        "title": "Be available",
+        "body": "Be available for interviews with the building's emergency response team and law enforcement.",
+        "link": null,
+        "contacts": []
+      }
+    ],
+    "utilities": [
+      {
+        "id": 38,
+        "section": null,
+        "step_order": 1,
+        "title": "Report the failure",
+        "body": "Call Facilities to alert of utilities failure.",
+        "link": null,
+        "contacts": [
+          {
+            "id": "facilities-crc",
+            "name": "Facilities",
+            "phone": "+16173532105",
+            "campus": "CRC",
+            "address": null,
+            "sort_order": 4,
+            "description": "Facilities events and hazardous material spills"
+          },
+          {
+            "id": "facilities-med",
+            "name": "Facilities",
+            "phone": "+16173584144",
+            "campus": "MED",
+            "address": null,
+            "sort_order": 5,
+            "description": "Facilities events and hazardous material spills"
+          }
+        ]
+      },
+      {
+        "id": 39,
+        "section": null,
+        "step_order": 2,
+        "title": "Elevator",
+        "body": "If trapped, call Facilities from telephone.",
+        "link": null,
+        "contacts": [
+          {
+            "id": "facilities-crc",
+            "name": "Facilities",
+            "phone": "+16173532105",
+            "campus": "CRC",
+            "address": null,
+            "sort_order": 4,
+            "description": "Facilities events and hazardous material spills"
+          },
+          {
+            "id": "facilities-med",
+            "name": "Facilities",
+            "phone": "+16173584144",
+            "campus": "MED",
+            "address": null,
+            "sort_order": 5,
+            "description": "Facilities events and hazardous material spills"
+          }
+        ]
+      },
+      {
+        "id": 40,
+        "section": null,
+        "step_order": 3,
+        "title": "Electric",
+        "body": "Plug essential equipment into red power outlets; unplug all non-essential equipment.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 41,
+        "section": null,
+        "step_order": 4,
+        "title": "Water",
+        "body": "Call Facilities. Alternative water sources will be provided as necessary.",
+        "link": null,
+        "contacts": [
+          {
+            "id": "facilities-crc",
+            "name": "Facilities",
+            "phone": "+16173532105",
+            "campus": "CRC",
+            "address": null,
+            "sort_order": 4,
+            "description": "Facilities events and hazardous material spills"
+          },
+          {
+            "id": "facilities-med",
+            "name": "Facilities",
+            "phone": "+16173584144",
+            "campus": "MED",
+            "address": null,
+            "sort_order": 5,
+            "description": "Facilities events and hazardous material spills"
+          }
+        ]
+      }
+    ],
+    "weather": [
+      {
+        "id": 42,
+        "section": null,
+        "step_order": 1,
+        "title": "Emergency Response Plan",
+        "body": "Any weather-related event that may affect normal university operations may activate the BU Emergency Response Plan.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 43,
+        "section": null,
+        "step_order": 2,
+        "title": "Stay informed",
+        "body": "Check bu.edu, BU Today, BU Alert for information.",
+        "link": null,
+        "contacts": []
+      },
+      {
+        "id": 44,
+        "section": null,
+        "step_order": 3,
+        "title": "Talk to your supervisor",
+        "body": "Speak to your supervisor about departmental coverage.",
+        "link": null,
+        "contacts": []
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "id": "911",
+      "name": "Emergency (911)",
+      "description": "Fire. After calling 911, also call BU Public Safety (BUPD).",
+      "phone": "911",
+      "address": null,
+      "campus": "ALL",
+      "sort_order": 1,
+      "emergencies": ["fire"]
+    },
+    {
+      "id": "bupd-crc",
+      "name": "BU Public Safety (BUPD)",
+      "description": "Public safety and medical incidents",
+      "phone": "+16173532121",
+      "address": null,
+      "campus": "CRC",
+      "sort_order": 2,
+      "emergencies": ["fire", "medical", "violence", "suspicious-package"]
+    },
+    {
+      "id": "bupd-med",
+      "name": "BU Public Safety (BUPD)",
+      "description": "Public safety and medical incidents",
+      "phone": "+16173584444",
+      "address": null,
+      "campus": "MED",
+      "sort_order": 3,
+      "emergencies": ["fire", "medical", "violence", "suspicious-package"]
+    },
+    {
+      "id": "facilities-crc",
+      "name": "Facilities",
+      "description": "Facilities events and hazardous material spills",
+      "phone": "+16173532105",
+      "address": null,
+      "campus": "CRC",
+      "sort_order": 4,
+      "emergencies": ["hazardous-spill", "utilities"]
+    },
+    {
+      "id": "facilities-med",
+      "name": "Facilities",
+      "description": "Facilities events and hazardous material spills",
+      "phone": "+16173584144",
+      "address": null,
+      "campus": "MED",
+      "sort_order": 5,
+      "emergencies": ["hazardous-spill", "utilities"]
+    },
+    {
+      "id": "rohp",
+      "name": "ROHP",
+      "description": "Exposures and lab-related incidents",
+      "phone": "+16173587647",
+      "address": null,
+      "campus": "ALL",
+      "sort_order": 6,
+      "emergencies": ["medical", "hazardous-spill"]
+    },
+    {
+      "id": "student-health",
+      "name": "Student Health Services",
+      "description": "Minor injuries (students)",
+      "phone": "+16173533575",
+      "address": "881 Commonwealth Ave.",
+      "campus": "CRC",
+      "sort_order": 7,
+      "emergencies": ["medical"]
+    },
+    {
+      "id": "occupational-health",
+      "name": "Occupational Health Center",
+      "description": "Minor injuries (employees)",
+      "phone": "+16173536630",
+      "address": "930 Commonwealth Ave., #1200",
+      "campus": "CRC",
+      "sort_order": 8,
+      "emergencies": ["medical"]
+    },
+    {
+      "id": "employee-injury",
+      "name": "Employee Injury Reporting (Conduent)",
+      "description": "Report employee injuries",
+      "phone": "+18339512415",
+      "address": null,
+      "campus": "ALL",
+      "sort_order": 9,
+      "emergencies": ["medical"]
+    }
+  ],
+  "aedBuildings": [
+    {
+      "id": "677",
+      "name": "10 Lenox Street",
+      "address": "10 Lenox Street",
+      "campus": "CRC",
+      "latitude": 42.348783,
+      "longitude": -71.109917,
+      "aeds": [
+        {
+          "id": "677-01-101",
+          "room": "101",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Behind front desk"
+        }
+      ]
+    },
+    {
+      "id": "605",
+      "name": "111 Cummington Mall",
+      "address": "111 Cummington Mall",
+      "campus": "CRC",
+      "latitude": 42.349091,
+      "longitude": -71.104146,
+      "aeds": [
+        {
+          "id": "605-01-190G",
+          "room": "190G",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "First floor next to room 148"
+        },
+        {
+          "id": "605-02-290C",
+          "room": "290C",
+          "floor": "02",
+          "sort_order": 2,
+          "location_note": "2nd floor near elevator"
+        }
+      ]
+    },
+    {
+      "id": "521",
+      "name": "118 Bay State Road",
+      "address": "118 Bay State Road",
+      "campus": "CRC",
+      "latitude": 42.349975,
+      "longitude": -71.098635,
+      "aeds": [
+        {
+          "id": "521-01-102",
+          "room": "102",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Portable"
+        }
+      ]
+    },
+    {
+      "id": "758",
+      "name": "120 Ashford Street",
+      "address": "120 Ashford Street",
+      "campus": "CRC",
+      "latitude": 42.354448,
+      "longitude": -71.122313,
+      "aeds": [
+        {
+          "id": "758-01-191",
+          "room": "191",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Across from elevators"
+        }
+      ]
+    },
+    {
+      "id": "952",
+      "name": "163-179 Amory Street",
+      "address": "163-179 Amory Street",
+      "campus": "CRC",
+      "latitude": 42.350111,
+      "longitude": -71.113765,
+      "aeds": [
+        {
+          "id": "952-01-194",
+          "room": "194",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Near elevator"
+        }
+      ]
+    },
+    {
+      "id": "579",
+      "name": "25 Buick Street",
+      "address": "25 Buick Street",
+      "campus": "CRC",
+      "latitude": 42.351958,
+      "longitude": -71.11517,
+      "aeds": [
+        {
+          "id": "579-01-190",
+          "room": "190",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Lobby across from elevator"
+        }
+      ]
+    },
+    {
+      "id": "551",
+      "name": "264-270 Bay State Road",
+      "address": "264-270 Bay State Road",
+      "campus": "CRC",
+      "latitude": 42.350782,
+      "longitude": -71.10524,
+      "aeds": [
+        {
+          "id": "551-01-183",
+          "room": "183",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "First floor lobby of building 270"
+        }
+      ]
+    },
+    {
+      "id": "791",
+      "name": "300 Babcock Street",
+      "address": "300 Babcock Street",
+      "campus": "CRC",
+      "latitude": 42.354296,
+      "longitude": -71.121226,
+      "aeds": [
+        {
+          "id": "791-01-145",
+          "room": "145",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Tank room on a walkway in room"
+        },
+        {
+          "id": "791-03-303",
+          "room": "303",
+          "floor": "03",
+          "sort_order": 2,
+          "location_note": "Varsity weight room"
+        }
+      ]
+    },
+    {
+      "id": "668",
+      "name": "509 Park Drive",
+      "address": "509 Park Drive",
+      "campus": "CRC",
+      "latitude": 42.347855,
+      "longitude": -71.105451,
+      "aeds": [
+        {
+          "id": "668-01-191",
+          "room": "191",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "First floor lobby"
+        }
+      ]
+    },
+    {
+      "id": "203",
+      "name": "560 Harrison Avenue",
+      "address": "560 Harrison Avenue",
+      "campus": "MED",
+      "latitude": 42.340647,
+      "longitude": -71.067328,
+      "aeds": [
+        {
+          "id": "203-03-300",
+          "room": "300",
+          "floor": "03",
+          "sort_order": 1,
+          "location_note": "End of hallway outside rm 311"
+        },
+        {
+          "id": "203-03-301",
+          "room": "301",
+          "floor": "03",
+          "sort_order": 2,
+          "location_note": "Down stairs by dock"
+        }
+      ]
+    },
+    {
+      "id": "927",
+      "name": "670 Albany Street",
+      "address": "670 Albany Street",
+      "campus": "MED",
+      "latitude": 42.335202,
+      "longitude": -71.069843,
+      "aeds": [
+        {
+          "id": "927-01-190E",
+          "room": "190E",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Mounted in lobby opposite elevator doors."
+        }
+      ]
+    },
+    {
+      "id": "610",
+      "name": "704 Commonwealth Avenue",
+      "address": "704 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.349456,
+      "longitude": -71.105267,
+      "aeds": [
+        {
+          "id": "610-01-190",
+          "room": "190",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Main Lobby"
+        }
+      ]
+    },
+    {
+      "id": "754",
+      "name": "730 Commonwealth Avenue",
+      "address": "730 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.349721,
+      "longitude": -71.107503,
+      "aeds": [
+        {
+          "id": "754-01-196",
+          "room": "196",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Main Hallway"
+        }
+      ]
+    },
+    {
+      "id": "684",
+      "name": "808 Commonwealth Avenue",
+      "address": "808 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.350132,
+      "longitude": -71.111401,
+      "aeds": [
+        {
+          "id": "684-01-191",
+          "room": "191",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "In lobby near room 121"
+        }
+      ]
+    },
+    {
+      "id": "632",
+      "name": "881 Commonwealth Avenue",
+      "address": "881 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.351452,
+      "longitude": -71.115259,
+      "aeds": [
+        {
+          "id": "632-01-123A",
+          "room": "123A",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Portable but at Student Health Services Unit 2"
+        },
+        {
+          "id": "632-02-280",
+          "room": "280",
+          "floor": "02",
+          "sort_order": 2,
+          "location_note": "Outside elevator on 2nd floor in lobby"
+        },
+        {
+          "id": "632-05-580",
+          "room": "580",
+          "floor": "05",
+          "sort_order": 3,
+          "location_note": "Elevator lobby of 5th floor"
+        }
+      ]
+    },
+    {
+      "id": "627",
+      "name": "890 Commonwealth Avenue",
+      "address": "890 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.350502,
+      "longitude": -71.115617,
+      "aeds": [
+        {
+          "id": "627-01-180",
+          "room": "180",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Lobby near elevator"
+        }
+      ]
+    },
+    {
+      "id": "899",
+      "name": "900 Commonwealth Avenue",
+      "address": "900 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.350807,
+      "longitude": -71.11619,
+      "aeds": [
+        {
+          "id": "899-02-200",
+          "room": "200",
+          "floor": "02",
+          "sort_order": 1,
+          "location_note": "Behind front desk in an emergency box"
+        }
+      ]
+    },
+    {
+      "id": "964",
+      "name": "930-940 Commonwealth Avenue",
+      "address": "930-940 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.350893,
+      "longitude": -71.117797,
+      "aeds": [
+        {
+          "id": "964-01-129",
+          "room": "129",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Outside exam rm 129D"
+        },
+        {
+          "id": "964-01-141C",
+          "room": "141C",
+          "floor": "01",
+          "sort_order": 2,
+          "location_note": "In the bottom drawer of the cart across from rm 118"
+        },
+        {
+          "id": "964-02-256F",
+          "room": "256F",
+          "floor": "02",
+          "sort_order": 3,
+          "location_note": "Kitchenette 256"
+        },
+        {
+          "id": "964-02-275",
+          "room": "275",
+          "floor": "02",
+          "sort_order": 4,
+          "location_note": "Near Room 272"
+        }
+      ]
+    },
+    {
+      "id": "827",
+      "name": "985 Commonwealth Avenue",
+      "address": "985 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.352122,
+      "longitude": -71.120241,
+      "aeds": [
+        {
+          "id": "827-01-190A",
+          "room": "190A",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Near main entrance"
+        }
+      ]
+    },
+    {
+      "id": "639",
+      "name": "A-Bldg - School of Medicine",
+      "address": "80 East Concord Street",
+      "campus": "MED",
+      "latitude": 42.335601,
+      "longitude": -71.072061,
+      "aeds": [
+        {
+          "id": "639-01-190",
+          "room": "190",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Mounted on wall next to right door Bakst entrance."
+        }
+      ]
+    },
+    {
+      "id": "503",
+      "name": "Agganis Arena",
+      "address": "925 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.352749,
+      "longitude": -71.117343,
+      "aeds": [
+        {
+          "id": "503-C2-C291D",
+          "room": "C291D",
+          "floor": "C2",
+          "sort_order": 1,
+          "location_note": "First Aid room"
+        },
+        {
+          "id": "503-G1-G122",
+          "room": "G122",
+          "floor": "G1",
+          "sort_order": 2,
+          "location_note": "In room G122 on the right"
+        },
+        {
+          "id": "503-G1-G136A",
+          "room": "G136A",
+          "floor": "G1",
+          "sort_order": 3,
+          "location_note": "HS Annex Portable Cart"
+        },
+        {
+          "id": "503-L1-L126",
+          "room": "L126",
+          "floor": "L1",
+          "sort_order": 4,
+          "location_note": "Agganis Strength & Conditioning"
+        },
+        {
+          "id": "503-L1-L130",
+          "room": "L130",
+          "floor": "L1",
+          "sort_order": 5,
+          "location_note": "Athletic Training room"
+        },
+        {
+          "id": "503-L1-L134",
+          "room": "L134",
+          "floor": "L1",
+          "sort_order": 6,
+          "location_note": "Agganis Athletic Training Clinic"
+        },
+        {
+          "id": "503-L1-L162",
+          "room": "L162",
+          "floor": "L1",
+          "sort_order": 7,
+          "location_note": "Loading dock near room L162A"
+        }
+      ]
+    },
+    {
+      "id": "571",
+      "name": "Alan & Sherry Leventhal Center - Admissions",
+      "address": "233 Bay State Road",
+      "campus": "CRC",
+      "latitude": 42.350861,
+      "longitude": -71.103867,
+      "aeds": [
+        {
+          "id": "571-02-200",
+          "room": "200",
+          "floor": "02",
+          "sort_order": 1,
+          "location_note": "Outside rm 200 entrance of auditorium"
+        }
+      ]
+    },
+    {
+      "id": "705",
+      "name": "B-Bldg - Robinson Building",
+      "address": "750 Harrison Avenue",
+      "campus": "MED",
+      "latitude": 42.33735,
+      "longitude": -71.072001,
+      "aeds": [
+        {
+          "id": "705-05-590",
+          "room": "590",
+          "floor": "05",
+          "sort_order": 1,
+          "location_note": "Mounted outside of office 530."
+        }
+      ]
+    },
+    {
+      "id": "623",
+      "name": "Boston University Academy",
+      "address": "1 University Road",
+      "campus": "CRC",
+      "latitude": 42.351009,
+      "longitude": -71.109831,
+      "aeds": [
+        {
+          "id": "623-01-101",
+          "room": "101",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "At the front desk mounted on wall"
+        },
+        {
+          "id": "623-01-195",
+          "room": "195",
+          "floor": "01",
+          "sort_order": 2,
+          "location_note": "On pillar near gym and vending machine above the recycling bins"
+        }
+      ]
+    },
+    {
+      "id": "975",
+      "name": "Campus Center & Student Residence",
+      "address": "150 Riverway",
+      "campus": "FEN",
+      "latitude": 42.342985,
+      "longitude": -71.105195,
+      "aeds": [
+        {
+          "id": "975-1-101",
+          "room": "101",
+          "floor": "1",
+          "sort_order": 1,
+          "location_note": "Behind Snack Bar Counter"
+        }
+      ]
+    },
+    {
+      "id": "723",
+      "name": "Case Physical Education Center",
+      "address": "285 Babcock Street",
+      "campus": "CRC",
+      "latitude": 42.354067,
+      "longitude": -71.120307,
+      "aeds": [
+        {
+          "id": "723-02-280",
+          "room": "280",
+          "floor": "02",
+          "sort_order": 1,
+          "location_note": "In front looby"
+        },
+        {
+          "id": "723-03-310",
+          "room": "310",
+          "floor": "03",
+          "sort_order": 2,
+          "location_note": "In Case gym called \"The Roof\" on pillar mounted"
+        }
+      ]
+    },
+    {
+      "id": "599",
+      "name": "College of Arts and Sciences (CAS)",
+      "address": "675-725 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.3501,
+      "longitude": -71.103838,
+      "aeds": [
+        {
+          "id": "599-01C-186",
+          "room": "186",
+          "floor": "01C",
+          "sort_order": 1,
+          "location_note": "Wall opposite rm 112"
+        }
+      ]
+    },
+    {
+      "id": "596",
+      "name": "College of Communication",
+      "address": "640 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.348845,
+      "longitude": -71.102318,
+      "aeds": [
+        {
+          "id": "596-01-197",
+          "room": "197",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Outside rm 101 auditorium"
+        },
+        {
+          "id": "596-03-381",
+          "room": "381",
+          "floor": "03",
+          "sort_order": 2,
+          "location_note": "Outside rm 312/elevator lobby"
+        }
+      ]
+    },
+    {
+      "id": "626",
+      "name": "College of Fine Arts",
+      "address": "855 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.351294,
+      "longitude": -71.113877,
+      "aeds": [
+        {
+          "id": "626-01-194",
+          "room": "194",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Elevator Lobby"
+        }
+      ]
+    },
+    {
+      "id": "934",
+      "name": "Crosstown Center",
+      "address": "801 Massachusetts Avenue",
+      "campus": "MED",
+      "latitude": 42.333024,
+      "longitude": -71.073513,
+      "aeds": [
+        {
+          "id": "934-03-390B",
+          "room": "390B",
+          "floor": "03",
+          "sort_order": 1,
+          "location_note": "Across from reception, next to main entrance"
+        },
+        {
+          "id": "934-04-435",
+          "room": "435",
+          "floor": "04",
+          "sort_order": 2,
+          "location_note": "Wall mounted inside kitchenette room 435, wall opposite of room 437"
+        },
+        {
+          "id": "934-04-457E",
+          "room": "457E",
+          "floor": "04",
+          "sort_order": 3,
+          "location_note": "Outside bathrooms in main hallways across elevators"
+        }
+      ]
+    },
+    {
+      "id": "751",
+      "name": "Danielsen Hall",
+      "address": "512 Beacon Street",
+      "campus": "CRC",
+      "latitude": 42.350887,
+      "longitude": -71.090303,
+      "aeds": [
+        {
+          "id": "751-01-196A",
+          "room": "196A",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "First floor lobby towards the lounge"
+        }
+      ]
+    },
+    {
+      "id": "717",
+      "name": "Duan Center for Computing & Data Sciences",
+      "address": "665 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.350023,
+      "longitude": -71.103111,
+      "aeds": [
+        {
+          "id": "717-01-190M",
+          "room": "190M",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Outside rm 164"
+        },
+        {
+          "id": "717-17-1790D",
+          "room": "1790D",
+          "floor": "17",
+          "sort_order": 2,
+          "location_note": "Outside of bathrooms"
+        }
+      ]
+    },
+    {
+      "id": "675",
+      "name": "E-Bldg - Evans Building",
+      "address": "75 East Newton Street",
+      "campus": "MED",
+      "latitude": 42.336563,
+      "longitude": -71.071666,
+      "aeds": [
+        {
+          "id": "675-01-111C",
+          "room": "111C",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Mounted in the lobby of Kiefer Auditorium. Outside rm 112"
+        },
+        {
+          "id": "675-01-190A",
+          "room": "190A",
+          "floor": "01",
+          "sort_order": 2,
+          "location_note": "Mounted across from bathrooms outside room 115"
+        },
+        {
+          "id": "675-08-813",
+          "room": "813",
+          "floor": "08",
+          "sort_order": 3,
+          "location_note": "Mounted inside room 813"
+        },
+        {
+          "id": "675-08-825D",
+          "room": "825D",
+          "floor": "08",
+          "sort_order": 4,
+          "location_note": "Mounted on wall outside of rooms 825A & B."
+        },
+        {
+          "id": "675-B-B43",
+          "room": "B43",
+          "floor": "B",
+          "sort_order": 5,
+          "location_note": "Inside SPH Auditorium. Room EB43"
+        }
+      ]
+    },
+    {
+      "id": "962",
+      "name": "Engineering Product Innovation Center",
+      "address": "750 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.349796,
+      "longitude": -71.108031,
+      "aeds": [
+        {
+          "id": "962-01-181",
+          "room": "181",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Main lobby"
+        }
+      ]
+    },
+    {
+      "id": "501",
+      "name": "Fitness and Recreation Center",
+      "address": "915 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.35182,
+      "longitude": -71.116462,
+      "aeds": [
+        {
+          "id": "501-01-111",
+          "room": "111",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Outside Tsai Fitness Center offices (inside Weight Room near 111)"
+        },
+        {
+          "id": "501-01-125",
+          "room": "125",
+          "floor": "01",
+          "sort_order": 2,
+          "location_note": "FitRec/Ryan Center Athletic Training Clinic next to room 135"
+        },
+        {
+          "id": "501-02-202",
+          "room": "202",
+          "floor": "02",
+          "sort_order": 3,
+          "location_note": "Outside Fitrec First Aid Room 202"
+        },
+        {
+          "id": "501-02-223",
+          "room": "223",
+          "floor": "02",
+          "sort_order": 4,
+          "location_note": "Inside PERD office waiting area next to room 223A"
+        },
+        {
+          "id": "501-L1-L114",
+          "room": "L114",
+          "floor": "L1",
+          "sort_order": 5,
+          "location_note": "Directly outside of the Lifeguard station in the competition pool outside rm L120"
+        },
+        {
+          "id": "501-L1-L129",
+          "room": "L129",
+          "floor": "L1",
+          "sort_order": 6,
+          "location_note": "Between Pro Shop and Children's Program Area-Next to vending machines"
+        },
+        {
+          "id": "501-L1-L144",
+          "room": "L144",
+          "floor": "L1",
+          "sort_order": 7,
+          "location_note": "Across/Outside Rm L144 (confirm as 3-court gym)"
+        },
+        {
+          "id": "501-L2-L245",
+          "room": "L245",
+          "floor": "L2",
+          "sort_order": 8,
+          "location_note": "Between dance theater and raquetball/squash courts near rm  L245"
+        }
+      ]
+    },
+    {
+      "id": "575",
+      "name": "Florence and Chafetz Hillel House",
+      "address": "213 Bay State Road",
+      "campus": "CRC",
+      "latitude": 42.350757,
+      "longitude": -71.103146,
+      "aeds": [
+        {
+          "id": "575-01-194",
+          "room": "194",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Lobby near elevator"
+        }
+      ]
+    },
+    {
+      "id": "502",
+      "name": "G-Bldg - Henry M. Goldman School of Dental Medicine",
+      "address": "635 Albany Street",
+      "campus": "MED",
+      "latitude": 42.336343,
+      "longitude": -71.069671,
+      "aeds": [
+        {
+          "id": "502-02-290H",
+          "room": "290H",
+          "floor": "02",
+          "sort_order": 1,
+          "location_note": "Outside Rm 228 (Crash Cart)"
+        },
+        {
+          "id": "502-03-390F",
+          "room": "390F",
+          "floor": "03",
+          "sort_order": 2,
+          "location_note": "Outside Rm 328 (Crash Cart)"
+        },
+        {
+          "id": "502-04-490E",
+          "room": "490E",
+          "floor": "04",
+          "sort_order": 3,
+          "location_note": "Outside Rm 427 (Crash Cart)"
+        },
+        {
+          "id": "502-05-500J",
+          "room": "500J",
+          "floor": "05",
+          "sort_order": 4,
+          "location_note": "Inside rm 500J"
+        },
+        {
+          "id": "502-05-590E",
+          "room": "590E",
+          "floor": "05",
+          "sort_order": 5,
+          "location_note": "Outside Rm 527 (Crash Cart)"
+        },
+        {
+          "id": "502-06-690E",
+          "room": "690E",
+          "floor": "06",
+          "sort_order": 6,
+          "location_note": "Outside Rm 627 (Crash Cart)"
+        },
+        {
+          "id": "502-07-706",
+          "room": "706",
+          "floor": "07",
+          "sort_order": 7,
+          "location_note": "room 706"
+        },
+        {
+          "id": "502-07-790D",
+          "room": "790D",
+          "floor": "07",
+          "sort_order": 8,
+          "location_note": "Outside Rm 727 (Crash Cart)"
+        }
+      ]
+    },
+    {
+      "id": "976",
+      "name": "George H. Wightman House",
+      "address": "43 Hawes Street",
+      "campus": "FEN",
+      "latitude": 42.343728,
+      "longitude": -71.109735,
+      "aeds": [
+        {
+          "id": "976-1-191",
+          "room": "191",
+          "floor": "1",
+          "sort_order": 1,
+          "location_note": "Across from room 101"
+        }
+      ]
+    },
+    {
+      "id": "621",
+      "name": "George Sherman Union",
+      "address": "775 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.350967,
+      "longitude": -71.108976,
+      "aeds": [
+        {
+          "id": "621-02-204",
+          "room": "204",
+          "floor": "02",
+          "sort_order": 1,
+          "location_note": "Lobby of Metcalf across from rm 204"
+        }
+      ]
+    },
+    {
+      "id": "895",
+      "name": "J - Bldg",
+      "address": "609 Albany Street",
+      "campus": "MED",
+      "latitude": 42.337031,
+      "longitude": -71.068989,
+      "aeds": [
+        {
+          "id": "895-01-190B",
+          "room": "190B",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Main lobby"
+        }
+      ]
+    },
+    {
+      "id": "625",
+      "name": "Joan & Edgar Booth Theatre and the College of Fine Arts Production Center",
+      "address": "820 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.350105,
+      "longitude": -71.112444,
+      "aeds": [
+        {
+          "id": "625-01-191",
+          "room": "191",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "First floor east door near box office"
+        }
+      ]
+    },
+    {
+      "id": "817",
+      "name": "K-Bldg - Silvio O. Conte Medical Research Center",
+      "address": "71 East Concord Street",
+      "campus": "MED",
+      "latitude": 42.336306,
+      "longitude": -71.073186,
+      "aeds": [
+        {
+          "id": "817-01-190",
+          "room": "190",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Employee entrance near elevator"
+        }
+      ]
+    },
+    {
+      "id": "608",
+      "name": "Kilachand Ctr for Integrated Life Sciences & Engineering",
+      "address": "610 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.349058,
+      "longitude": -71.101534,
+      "aeds": [
+        {
+          "id": "608-01-194",
+          "room": "194",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Main lobby, outside room 103"
+        }
+      ]
+    },
+    {
+      "id": "686",
+      "name": "L-Bldg - Chobanian & Avedisian School of Medicine",
+      "address": "72 East Concord Street",
+      "campus": "MED",
+      "latitude": 42.336418,
+      "longitude": -71.073023,
+      "aeds": [
+        {
+          "id": "686-01-0190F",
+          "room": "0190F",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Public safety desk in lobby"
+        },
+        {
+          "id": "686-02-0290C",
+          "room": "0290C",
+          "floor": "02",
+          "sort_order": 2,
+          "location_note": "2nd floor in between elevators"
+        },
+        {
+          "id": "686-04-0490A",
+          "room": "0490A",
+          "floor": "04",
+          "sort_order": 3,
+          "location_note": "Near elevators"
+        },
+        {
+          "id": "686-11-1101",
+          "room": "1101",
+          "floor": "11",
+          "sort_order": 4,
+          "location_note": "Mounted in hallway outside of 1105."
+        },
+        {
+          "id": "686-12-1201",
+          "room": "1201",
+          "floor": "12",
+          "sort_order": 5,
+          "location_note": "Mounted opposite circulation desk, to right of entrance."
+        },
+        {
+          "id": "686-14-1490",
+          "room": "1490",
+          "floor": "14",
+          "sort_order": 6,
+          "location_note": "Corridor outside Hiebert Lounge. Elevator Lobby"
+        },
+        {
+          "id": "686-B-B90A",
+          "room": "B90A",
+          "floor": "B",
+          "sort_order": 7,
+          "location_note": "Mounted in hallway of Checkers outside of B09."
+        }
+      ]
+    },
+    {
+      "id": "643",
+      "name": "Life Science and Engineering Building",
+      "address": "24 Cummington Mall",
+      "campus": "CRC",
+      "latitude": 42.348336,
+      "longitude": -71.101739,
+      "aeds": [
+        {
+          "id": "643-01-0191",
+          "room": "0191",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Lobby"
+        }
+      ]
+    },
+    {
+      "id": "412",
+      "name": "M-Bldg - Dr. Solomon Carter Fuller Mental Health Center",
+      "address": "85 East Newton Street",
+      "campus": "MED",
+      "latitude": 42.336276,
+      "longitude": -71.070852,
+      "aeds": [
+        {
+          "id": "412-B-B02",
+          "room": "B02",
+          "floor": "B",
+          "sort_order": 1,
+          "location_note": "Outside of gym near stairwell 2"
+        }
+      ]
+    },
+    {
+      "id": "647",
+      "name": "Metcalf Science and Engineering Center",
+      "address": "590 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.348452,
+      "longitude": -71.100163,
+      "aeds": [
+        {
+          "id": "647-01-190",
+          "room": "190",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Lobby"
+        }
+      ]
+    },
+    {
+      "id": "met-1010-commonwealth",
+      "name": "Metropolitan College (MET)",
+      "address": "1010 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.351332,
+      "longitude": -71.120843,
+      "aeds": [
+        {
+          "id": "met-1010-commonwealth-01",
+          "room": "",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "First floor lobby by the elevator"
+        }
+      ]
+    },
+    {
+      "id": "619",
+      "name": "Mugar Memorial Library",
+      "address": "771 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.351012,
+      "longitude": -71.107992,
+      "aeds": [
+        {
+          "id": "619-01-109G",
+          "room": "109G",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Upon entering the library left wall of the information desk"
+        },
+        {
+          "id": "619-03-397",
+          "room": "397",
+          "floor": "03",
+          "sort_order": 2,
+          "location_note": "Outside room 305"
+        }
+      ]
+    },
+    {
+      "id": "761",
+      "name": "Photonics Research Center",
+      "address": "8 St. Mary's Street",
+      "campus": "CRC",
+      "latitude": 42.349204,
+      "longitude": -71.106109,
+      "aeds": [
+        {
+          "id": "761-01-181",
+          "room": "181",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Lobby near fire panel room 182"
+        }
+      ]
+    },
+    {
+      "id": "689",
+      "name": "R-Bldg - Housman Building",
+      "address": "778 Harrison Avenue",
+      "campus": "MED",
+      "latitude": 42.336846,
+      "longitude": -71.072913,
+      "aeds": [
+        {
+          "id": "689-01-0190",
+          "room": "0190",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Near front door"
+        }
+      ]
+    },
+    {
+      "id": "816",
+      "name": "Rafik B. Hariri Building",
+      "address": "595 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.34964,
+      "longitude": -71.099732,
+      "aeds": [
+        {
+          "id": "816-01-187",
+          "room": "187",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Outside men bathroom"
+        },
+        {
+          "id": "816-04-481",
+          "room": "481",
+          "floor": "04",
+          "sort_order": 2,
+          "location_note": "Near communication stairwell across from room 408"
+        },
+        {
+          "id": "816-07-722D",
+          "room": "722D",
+          "floor": "07",
+          "sort_order": 3,
+          "location_note": "In kitchen across from 722F"
+        },
+        {
+          "id": "816-07-762",
+          "room": "762",
+          "floor": "07",
+          "sort_order": 4,
+          "location_note": "In rm 762 staff kitchen"
+        },
+        {
+          "id": "816-09-982",
+          "room": "982",
+          "floor": "09",
+          "sort_order": 5,
+          "location_note": "Outside of bathrooms"
+        }
+      ]
+    },
+    {
+      "id": "958",
+      "name": "Rich Hall",
+      "address": "277 Babcock Street",
+      "campus": "CRC",
+      "latitude": 42.353481,
+      "longitude": -71.120632,
+      "aeds": [
+        {
+          "id": "958-B-B06",
+          "room": "B06",
+          "floor": "B",
+          "sort_order": 1,
+          "location_note": "Outside Rm B04C"
+        }
+      ]
+    },
+    {
+      "id": "597",
+      "name": "Sargent College of Health & Rehabilitation Sciences",
+      "address": "635 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.349821,
+      "longitude": -71.102007,
+      "aeds": [
+        {
+          "id": "597-01-194A",
+          "room": "194A",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Outside main elevators to the left of the street entrance"
+        },
+        {
+          "id": "597-04-493A",
+          "room": "493A",
+          "floor": "04",
+          "sort_order": 2,
+          "location_note": "Outside rm 415"
+        },
+        {
+          "id": "597-05-593",
+          "room": "593",
+          "floor": "05",
+          "sort_order": 3,
+          "location_note": "Outside rm 504"
+        },
+        {
+          "id": "597-06-693D",
+          "room": "693D",
+          "floor": "06",
+          "sort_order": 4,
+          "location_note": "Outside elevators"
+        }
+      ]
+    },
+    {
+      "id": "630",
+      "name": "School of Hospitality Administration",
+      "address": "928 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.35088,
+      "longitude": -71.117508,
+      "aeds": [
+        {
+          "id": "630-01-194",
+          "room": "194",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Near 1st floor elevator"
+        }
+      ]
+    },
+    {
+      "id": "561",
+      "name": "School of Law",
+      "address": "765 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.351064,
+      "longitude": -71.107507,
+      "aeds": [
+        {
+          "id": "561-01-0188",
+          "room": "0188",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Near rm 102"
+        },
+        {
+          "id": "561-05-0590C",
+          "room": "0590C",
+          "floor": "05",
+          "sort_order": 2,
+          "location_note": "Outside suite 504"
+        },
+        {
+          "id": "561-15-1590",
+          "room": "1590",
+          "floor": "15",
+          "sort_order": 3,
+          "location_note": "Elevator lobby of 15th floor"
+        }
+      ]
+    },
+    {
+      "id": "614",
+      "name": "School of Theology",
+      "address": "745-755 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.350524,
+      "longitude": -71.107545,
+      "aeds": [
+        {
+          "id": "614-B-B96",
+          "room": "B96",
+          "floor": "B",
+          "sort_order": 1,
+          "location_note": "Across from rm B24"
+        }
+      ]
+    },
+    {
+      "id": "957",
+      "name": "Sleeper Hall",
+      "address": "275 Babcock Street",
+      "campus": "CRC",
+      "latitude": 42.352919,
+      "longitude": -71.120532,
+      "aeds": [
+        {
+          "id": "957-01-191",
+          "room": "191",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "275 Babcock Street. First floor lobby"
+        }
+      ]
+    },
+    {
+      "id": "600",
+      "name": "Student Village 2",
+      "address": "33 Harry Agganis Way",
+      "campus": "CRC",
+      "latitude": 42.353285,
+      "longitude": -71.117798,
+      "aeds": [
+        {
+          "id": "600-01-195",
+          "room": "195",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "33 Harry Agganis Way First floor lobby near security"
+        }
+      ]
+    },
+    {
+      "id": "909",
+      "name": "T-Bldg - Talbot Building",
+      "address": "715 Albany Street",
+      "campus": "MED",
+      "latitude": 42.335781,
+      "longitude": -71.071689,
+      "aeds": [
+        {
+          "id": "909-02-290",
+          "room": "290",
+          "floor": "02",
+          "sort_order": 1,
+          "location_note": "Wall mounted outside of 209"
+        },
+        {
+          "id": "909-03-390",
+          "room": "390",
+          "floor": "03",
+          "sort_order": 2,
+          "location_note": "Wall mounted outside of 308"
+        },
+        {
+          "id": "909-04-459",
+          "room": "459",
+          "floor": "04",
+          "sort_order": 3,
+          "location_note": "Wall mounted outside of 450"
+        }
+      ]
+    },
+    {
+      "id": "762",
+      "name": "Track and Tennis Center",
+      "address": "100 Ashford Street",
+      "campus": "CRC",
+      "latitude": 42.354557,
+      "longitude": -71.12355,
+      "aeds": [
+        {
+          "id": "762-01-108",
+          "room": "108",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "TTC Athletic Training Room"
+        },
+        {
+          "id": "762-01-119",
+          "room": "119",
+          "floor": "01",
+          "sort_order": 2,
+          "location_note": "On the wall by the loading dock, around the track"
+        }
+      ]
+    },
+    {
+      "id": "904",
+      "name": "W-Bldg - Center for Advanced Biomedical Research",
+      "address": "700 Albany Street",
+      "campus": "MED",
+      "latitude": 42.335492,
+      "longitude": -71.070212,
+      "aeds": [
+        {
+          "id": "904-01-113",
+          "room": "113",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Behind public safety desk"
+        }
+      ]
+    },
+    {
+      "id": "607",
+      "name": "Warren Towers",
+      "address": "700 Commonwealth Avenue",
+      "campus": "CRC",
+      "latitude": 42.349224,
+      "longitude": -71.10312,
+      "aeds": [
+        {
+          "id": "607-B04-B492",
+          "room": "B492",
+          "floor": "B04",
+          "sort_order": 1,
+          "location_note": "Lobby"
+        }
+      ]
+    },
+    {
+      "id": "971",
+      "name": "Wheelock Family Theater & Activities Building",
+      "address": "180-200 Riverway",
+      "campus": "FEN",
+      "latitude": 42.341955,
+      "longitude": -71.106064,
+      "aeds": [
+        {
+          "id": "971-1-131",
+          "room": "131",
+          "floor": "1",
+          "sort_order": 1,
+          "location_note": "Lobby"
+        }
+      ]
+    },
+    {
+      "id": "923",
+      "name": "X-Bldg - Evans Biomedical Research Center",
+      "address": "650 Albany Street",
+      "campus": "MED",
+      "latitude": 42.336018,
+      "longitude": -71.069475,
+      "aeds": [
+        {
+          "id": "923-01-100B",
+          "room": "100B",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Lobby near public safety desk"
+        }
+      ]
+    },
+    {
+      "id": "714",
+      "name": "Yawkey Center for Student Services",
+      "address": "100 Bay State Road",
+      "campus": "CRC",
+      "latitude": 42.349787,
+      "longitude": -71.097941,
+      "aeds": [
+        {
+          "id": "714-01-187B",
+          "room": "187B",
+          "floor": "01",
+          "sort_order": 1,
+          "location_note": "Floor Main Hallway"
+        }
+      ]
+    }
+  ]
+}

@@ -79,20 +79,20 @@ beforeEach(() => {
   mockSteps.mockReturnValue(
     ready([
       {
-        id: 2,
-        section: 'Example section',
-        step_order: 2,
-        title: 'Second step',
-        body: 'Second body',
-        link: null,
-        contacts: [],
-      },
-      {
         id: 1,
         section: 'Example section',
         step_order: 1,
         title: 'First step',
         body: 'First body',
+        link: null,
+        contacts: [],
+      },
+      {
+        id: 2,
+        section: 'Example section',
+        step_order: 2,
+        title: 'Second step',
+        body: 'Second body',
         link: null,
         contacts: [],
       },
@@ -126,7 +126,7 @@ it.each([
   expect(reload).toHaveBeenCalledTimes(1);
 });
 
-it('loads the routed scenario, sorts instructions, groups them by section, and always shows each step', async () => {
+it('loads the routed scenario, groups its instructions by section, and always shows each step', async () => {
   await render(<GuidanceScreen />);
   expect(mockSteps).toHaveBeenCalledWith('fire');
   expect(screen.getByRole('header', { name: 'Example section' })).toBeTruthy();

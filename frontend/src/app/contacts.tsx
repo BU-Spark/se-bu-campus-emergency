@@ -31,9 +31,9 @@ export default function ContactsScreen() {
   // Emergencies without their own contacts (e.g. Extreme Weather) fall back to the full list.
   const filtered = forEmergency.length > 0;
   const emergencyName = types.data?.find((type) => type.id === emergency)?.name;
-  const contacts = (filtered ? forEmergency : all)
-    .filter((contact) => contact.campus === campus || contact.campus === 'ALL')
-    .sort((a, b) => a.sort_order - b.sort_order);
+  const contacts = (filtered ? forEmergency : all).filter(
+    (contact) => contact.campus === campus || contact.campus === 'ALL'
+  );
   return (
     <EmergencyScreen
       title={filtered && emergencyName ? `${emergencyName} Contacts` : 'Emergency Contacts'}

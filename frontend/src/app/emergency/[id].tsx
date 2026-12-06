@@ -93,7 +93,7 @@ export default function GuidanceScreen() {
   const campus = location.status === 'ready' ? location.campus : undefined;
   const presentation = emergencyPresentation(id);
   const name = types.data?.find((type) => type.id === id)?.name ?? presentation.label ?? 'Emergency guidance';
-  const steps = [...(query.data ?? [])].sort((a, b) => a.step_order - b.step_order);
+  const steps = query.data ?? [];
   // step_order is the order across the whole emergency; each section is one card and its steps are
   // numbered from 1, so "Active Shooter" reads Run 1, Hide 2, Fight 3 rather than 5, 6, 7.
   const sections = groupBySection(steps);
