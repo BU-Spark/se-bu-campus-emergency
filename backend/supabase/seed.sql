@@ -12,7 +12,20 @@
 --   * Phone numbers and addresses in the medical steps are shown as call/directions buttons (see
 --     "Contact links" at the end), so the step text no longer repeats them.
 --
--- The script is idempotent: re-running it updates existing rows instead of failing.
+-- Replace this source's reference dataset atomically, including rows removed from the source.
+-- Other sources are left untouched. Guidance IDs are generated again on every run;
+-- any seed-managed links to those IDs must be recreated later in this transaction.
+begin;
+
+delete from public.guidance_steps
+where emergency_type_id in (
+  select id from public.emergency_types
+  where source_url = 'https://www.bu.edu/ehs/files/2020/04/EHS-emergency-instructions-final.pdf'
+);
+delete from public.emergency_types
+where source_url = 'https://www.bu.edu/ehs/files/2020/04/EHS-emergency-instructions-final.pdf';
+delete from public.contacts
+where source_url = 'https://www.bu.edu/ehs/files/2020/04/EHS-emergency-instructions-final.pdf';
 
 -- ---------------------------------------------------------------------------
 -- Emergency types (order matches the Figma dashboard)
@@ -180,3 +193,5 @@ insert into public.guidance_step_contacts (emergency_type_id, step_order, contac
   ('utilities',          2, 'facilities-med',      2),
   ('utilities',          4, 'facilities-crc',      1),
   ('utilities',          4, 'facilities-med',      2);
+
+commit;
