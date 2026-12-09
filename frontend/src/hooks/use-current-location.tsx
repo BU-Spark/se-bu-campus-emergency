@@ -66,11 +66,13 @@ async function locate(): Promise<LocationState> {
 }
 
 /** Looks up the user's location once when the app opens and shares it with every screen. */
-export function LocationProvider({ children }: { children: ReactNode }) {
+export function LocationProvider({ children, enabled = true }: { children: ReactNode; enabled?: boolean }) {
   const [state, setState] = useState<LocationState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    // Waits (e.g. behind the first-launch welcome screen) so the permission prompt isn't shown over it.
+    if (!enabled) return;
     let cancelled = false;
     locate().then(
       (next) => {
@@ -83,7 +85,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [attempt]);
+  }, [attempt, enabled]);
 
   const refresh = useCallback(() => {
     setState({ status: 'loading' });

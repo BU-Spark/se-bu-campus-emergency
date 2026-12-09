@@ -1,6 +1,6 @@
 import type { Map as LeafletMap } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { useEffect, useRef, type ComponentProps } from 'react';
+import { useEffect, useRef, type ComponentProps, type ComponentRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { NearbyMap as NativeNearbyMap } from './nearby-map';
 
@@ -18,7 +18,7 @@ type Props = ComponentProps<typeof NativeNearbyMap>;
  * "output": "static") where there is no window, so it is only loaded in the browser, inside the effect.
  */
 export function NearbyMap({ onSelect, ...props }: Props) {
-  const container = useRef<View>(null);
+  const container = useRef<ComponentRef<typeof View>>(null);
   const select = useRef(onSelect);
   useEffect(() => {
     select.current = onSelect;
@@ -95,7 +95,7 @@ function popup(place: Props['places'][number], onPress: () => void): HTMLElement
   const button = document.createElement('button');
   button.textContent = 'View AEDs';
   button.style.cssText =
-    'margin-top:8px;padding:6px 12px;border:0;border-radius:6px;background:#2d2926;color:#fff;font-weight:600;cursor:pointer';
+    'margin-top:8px;padding:6px 12px;border:0;border-radius:6px;background:#111827;color:#fff;font-weight:600;cursor:pointer';
   button.addEventListener('click', onPress);
   element.append(button);
   return element;

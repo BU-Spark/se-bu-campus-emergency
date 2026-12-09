@@ -1,4 +1,6 @@
-import { supabase } from '@/lib/supabase';
+import offlineData from '@/data/offline-data.json';
+import { loadWithFallback } from '@/lib/offline';
+import { supabase as client } from '@/lib/supabase';
 import type { Tables } from '@/types/database.types';
 
 export type EmergencyType = Pick<Tables<'emergency_types'>, 'id' | 'name' | 'sort_order'>;
@@ -22,9 +24,47 @@ export type AedBuilding = Pick<Tables<'buildings'>, 'id' | 'name' | 'address' | 
   aeds: Aed[];
 };
 
+/**
+ * Data built into the app for when the server can't be reached. Regenerate it with
+ * `npm run offline-data` whenever the guidance, contacts or AEDs change in Supabase.
+ */
+export type OfflineData = {
+  generatedAt: string;
+  emergencyTypes: EmergencyType[];
+  guidance: Record<string, GuidanceStep[]>;
+  contacts: Contact[];
+  aedBuildings: AedBuilding[];
+};
+const offline: OfflineData = offlineData;
+const bundled = <T>(data: T) => ({ generatedAt: offline.generatedAt, data });
+
+function supabase() {
+  if (!client) throw new Error('Supabase is not configured');
+  return client;
+}
+
+/** All emergency categories, in dashboard order; the offline copy when the server can't be reached. */
+export const getEmergencyTypes = () =>
+  loadWithFallback('emergency-types', fetchEmergencyTypes, bundled(offline.emergencyTypes));
+
+/** One emergency's guidance steps, in order; the offline copy when the server can't be reached. */
+export const getGuidanceSteps = (emergencyTypeId: string) =>
+  loadWithFallback(
+    `guidance:${emergencyTypeId}`,
+    () => fetchGuidanceSteps(emergencyTypeId),
+    bundled(offline.guidance[emergencyTypeId] ?? [])
+  );
+
+/** All contacts, in order; the offline copy when the server can't be reached. */
+export const getContacts = () => loadWithFallback('contacts', fetchContacts, bundled(offline.contacts));
+
+/** Buildings with their AEDs; the offline copy when the server can't be reached. */
+export const getAedBuildings = () =>
+  loadWithFallback('aed-buildings', fetchAedBuildings, bundled(offline.aedBuildings));
+
 /** All emergency categories, in dashboard order. */
-export async function getEmergencyTypes(): Promise<EmergencyType[]> {
-  const { data, error } = await supabase
+export async function fetchEmergencyTypes(): Promise<EmergencyType[]> {
+  const { data, error } = await supabase()
     .from('emergency_types')
     .select('id, name, sort_order')
     .order('sort_order', { ascending: true });
@@ -36,8 +76,8 @@ export async function getEmergencyTypes(): Promise<EmergencyType[]> {
 }
 
 /** Step-by-step guidance for one emergency category, in order, with each step's contacts. */
-export async function getGuidanceSteps(emergencyTypeId: string): Promise<GuidanceStep[]> {
-  const { data, error } = await supabase
+export async function fetchGuidanceSteps(emergencyTypeId: string): Promise<GuidanceStep[]> {
+  const { data, error } = await supabase()
     .from('guidance_steps')
     .select(
       `id, section, step_order, title, body, link, guidance_step_contacts(sort_order, contacts(${contactColumns}))`
@@ -55,8 +95,8 @@ export async function getGuidanceSteps(emergencyTypeId: string): Promise<Guidanc
 }
 
 /** All emergency contacts, in display order, with the emergency types each one is listed for. */
-export async function getContacts(): Promise<Contact[]> {
-  const { data, error } = await supabase
+export async function fetchContacts(): Promise<Contact[]> {
+  const { data, error } = await supabase()
     .from('contacts')
     .select(`${contactColumns}, emergency_contacts(emergency_type_id)`)
     .order('sort_order', { ascending: true });
@@ -71,8 +111,8 @@ export async function getContacts(): Promise<Contact[]> {
 }
 
 /** Buildings with their AEDs, sorted by building name; each building's AEDs are in display order. */
-export async function getAedBuildings(): Promise<AedBuilding[]> {
-  const { data, error } = await supabase
+export async function fetchAedBuildings(): Promise<AedBuilding[]> {
+  const { data, error } = await supabase()
     .from('buildings')
     .select('id, name, address, campus, latitude, longitude, aeds(id, floor, room, location_note, sort_order)')
     .order('name', { ascending: true });

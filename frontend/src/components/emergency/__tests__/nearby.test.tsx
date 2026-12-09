@@ -83,8 +83,8 @@ describe('distance helpers', () => {
 describe('nearby map on the home screen', () => {
   it('names the nearest building and pins the closest buildings with coordinates', async () => {
     await render(<NearbyBuildings />);
-    expect(screen.getByText('Near Mugar Memorial Library')).toBeTruthy();
-    expect(screen.getByText('Nearby BU buildings are marked in red.')).toBeTruthy();
+    expect(screen.getByText('BU buildings near you')).toBeTruthy();
+    expect(screen.getByText(/^Closest: Mugar Memorial Library · \d+ m$/)).toBeTruthy();
     expect(screen.getByTestId('map')).toBeTruthy();
     expect(screen.getByTestId('pin Talbot Building')).toBeTruthy();
     expect(screen.queryByTestId('pin No Coordinates Hall')).toBeNull();
