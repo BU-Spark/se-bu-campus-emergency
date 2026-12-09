@@ -18,17 +18,19 @@ const paths: Record<string, string> = {
   location:
     '<path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z" fill="none" stroke="white" stroke-width="2"/><circle cx="12" cy="9" r="3"/>',
 };
-const presentations: Record<string, { label: string; color: string }> = {
-  fire: { label: 'FIRE', color: '#a62b36' },
-  medical: { label: 'MEDICAL', color: '#577e28' },
-  'hazardous-spill': { label: 'SPILL', color: '#ac650b' },
-  utilities: { label: 'UTILITIES', color: '#286b9c' },
-  violence: { label: 'VIOLENCE', color: '#8a6b08' },
-  'suspicious-package': { label: 'SUSPICIOUS', color: '#48525f' },
-  weather: { label: 'WEATHER', color: '#79488f' },
+// `color` carries white text and icons (each passes 4.5:1 contrast); `tint` is the light background of the
+// emergency's home screen tile.
+const presentations: Record<string, { label: string; color: string; tint: string }> = {
+  fire: { label: 'Fire', color: '#d32f2f', tint: '#fdecec' },
+  medical: { label: 'Medical', color: '#15803d', tint: '#e8f5ec' },
+  'hazardous-spill': { label: 'Hazardous spill', color: '#c2410c', tint: '#fdefe6' },
+  utilities: { label: 'Utilities', color: '#1d4ed8', tint: '#e9effd' },
+  violence: { label: 'Violence', color: '#7e22ce', tint: '#f3e8fb' },
+  'suspicious-package': { label: 'Suspicious package', color: '#475569', tint: '#eef1f5' },
+  weather: { label: 'Extreme weather', color: '#0f766e', tint: '#e6f4f2' },
 };
-export function emergencyPresentation(id: string): { label?: string; color: string } {
-  return presentations[id] ?? { color: '#aa2c3b' };
+export function emergencyPresentation(id: string): { label?: string; color: string; tint: string } {
+  return presentations[id] ?? { color: '#cc0000', tint: '#fdecec' };
 }
 export function EmergencyIcon({ name, size = 28 }: { name: string; size?: number }) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 26" fill="white">${paths[name] ?? paths.medical}</svg>`;
