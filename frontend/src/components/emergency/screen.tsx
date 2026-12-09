@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useCurrentLocation, type CurrentLocation } from '@/hooks/use-current-location';
 import { useAedBuildings } from '@/hooks/use-emergency-data';
 import { campuses } from '@/lib/campus';
+import { useOffline } from '@/lib/offline';
 import { byDistance } from '@/lib/nearby';
 import { EmergencyIcon } from './icon';
 
@@ -64,6 +65,7 @@ export function EmergencyScreen({
             <LocationSummary />
           </View>
         )}
+        <OfflineBanner />
         <ScrollView ref={scrollRef} keyboardShouldPersistTaps="handled" contentContainerStyle={ui.content}>
           {children}
         </ScrollView>
@@ -82,6 +84,16 @@ export function EmergencyScreen({
         )}
       </View>
     </SafeAreaView>
+  );
+}
+/** Shown while the server can't be reached and the screens are using the offline copy of the data. */
+function OfflineBanner() {
+  if (!useOffline()) return null;
+  return (
+    <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={ui.offline}>
+      <Text style={ui.offlineTitle}>You&apos;re offline</Text>
+      <Text style={ui.offlineText}>Showing saved information. Phone calls still work.</Text>
+    </View>
   );
 }
 /** Header block showing the user's location; tapping it retries or opens Settings when access is off. */
@@ -242,6 +254,15 @@ export const ui = StyleSheet.create({
   backText: { color: '#111827', fontSize: 34, lineHeight: 36, fontWeight: '400', marginTop: -4 },
   subTitle: { flex: 1, color: '#111827', fontSize: 20, fontWeight: '800', letterSpacing: -0.2, paddingRight: 12 },
   onAccent: { color: '#fff' },
+  offline: {
+    backgroundColor: '#fef3c7',
+    borderBottomWidth: 1,
+    borderBottomColor: '#fcd34d',
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+  },
+  offlineTitle: { color: '#78350f', fontSize: 14, fontWeight: '800' },
+  offlineText: { color: '#78350f', fontSize: 13, lineHeight: 18 },
   footer: { paddingHorizontal: 20, paddingTop: 10, paddingBottom: 14 },
   help: {
     minHeight: 56,
