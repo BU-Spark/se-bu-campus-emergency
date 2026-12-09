@@ -11,6 +11,8 @@ import { useContacts, useEmergencyTypes, useGuidanceSteps } from '@/hooks/use-em
 jest.setTimeout(15000);
 
 jest.mock('@/hooks/use-emergency-data', () => ({
+  // The home screen's nearby-buildings card stays hidden while buildings load (covered in nearby.test.tsx).
+  useAedBuildings: () => ({ data: undefined, loading: true, error: undefined, reload: jest.fn() }),
   useContacts: jest.fn(),
   useEmergencyTypes: jest.fn(),
   useGuidanceSteps: jest.fn(),
@@ -41,10 +43,30 @@ const contacts = [
     phone: '2025550100',
     campus: 'ALL',
     description: 'Test fixture',
+    address: null,
     sort_order: 1,
+    emergencies: [],
   },
-  { id: 'crc', name: 'CRC contact', phone: '+12025550101', campus: 'CRC', description: 'Test fixture', sort_order: 2 },
-  { id: 'med', name: 'MED contact', phone: '+12025550102', campus: 'MED', description: 'Test fixture', sort_order: 3 },
+  {
+    id: 'crc',
+    name: 'CRC contact',
+    phone: '+12025550101',
+    campus: 'CRC',
+    description: 'Test fixture',
+    address: null,
+    sort_order: 2,
+    emergencies: [],
+  },
+  {
+    id: 'med',
+    name: 'MED contact',
+    phone: '+12025550102',
+    campus: 'MED',
+    description: 'Test fixture',
+    address: null,
+    sort_order: 3,
+    emergencies: [],
+  },
 ];
 const ready = <T,>(data: T) => ({ data, loading: false, error: undefined, reload: jest.fn() });
 const mockTypes = jest.mocked(useEmergencyTypes);
@@ -56,8 +78,24 @@ beforeEach(() => {
   mockTypes.mockReturnValue(ready(types));
   mockSteps.mockReturnValue(
     ready([
-      { id: 2, section: 'Example section', step_order: 2, title: 'Second step', body: 'Second body' },
-      { id: 1, section: 'Example section', step_order: 1, title: 'First step', body: 'First body' },
+      {
+        id: 1,
+        section: 'Example section',
+        step_order: 1,
+        title: 'First step',
+        body: 'First body',
+        link: null,
+        contacts: [],
+      },
+      {
+        id: 2,
+        section: 'Example section',
+        step_order: 2,
+        title: 'Second step',
+        body: 'Second body',
+        link: null,
+        contacts: [],
+      },
     ])
   );
   mockContacts.mockReturnValue(ready(contacts));
@@ -88,18 +126,17 @@ it.each([
   expect(reload).toHaveBeenCalledTimes(1);
 });
 
-it('loads the routed scenario, sorts instructions, preserves sections, and toggles body text', async () => {
+it('loads the routed scenario, groups its instructions by section, and always shows each step', async () => {
   await render(<GuidanceScreen />);
   expect(mockSteps).toHaveBeenCalledWith('fire');
-  expect(screen.getAllByText('Example section')).toHaveLength(1);
-  expect(screen.getAllByRole('button', { name: /step$/ }).map((button) => button.props.accessibilityLabel)).toEqual([
-    'First step',
-    'Second step',
-  ]);
-  await fireEvent.press(screen.getByRole('button', { name: 'First step' }));
-  expect(screen.queryByText('First body')).toBeNull();
-  await fireEvent.press(screen.getByRole('button', { name: 'First step' }));
+  expect(screen.getByRole('header', { name: 'Example section' })).toBeTruthy();
+  expect(screen.getByText('2 steps')).toBeTruthy();
+  const titles = screen.getAllByText(/ step$/).map((title) => title.props.children);
+  expect(titles).toEqual(['First step', 'Second step']);
   expect(screen.getByText('First body')).toBeTruthy();
+  expect(screen.getByText('Second body')).toBeTruthy();
+  // One section: nothing to jump between.
+  expect(screen.queryByText('In this guide')).toBeNull();
 });
 
 it('shows an empty state for a scenario without instructions', async () => {
@@ -121,13 +158,13 @@ it('filters contacts by campus while keeping shared contacts', async () => {
 it('never dials on selection or cancel, and only dials after confirmation', async () => {
   const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
   await render(<ContactsScreen />);
-  await fireEvent.press(screen.getByRole('button', { name: 'Call CRC contact, +12025550101' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Call CRC contact, (202) 555-0101' }));
   expect(screen.getByText('CONFIRM CALL')).toBeTruthy();
   expect(openURL).not.toHaveBeenCalled();
   await fireEvent.press(screen.getByRole('button', { name: 'Cancel' }));
   expect(openURL).not.toHaveBeenCalled();
   expect(screen.queryByText('CONFIRM CALL')).toBeNull();
-  await fireEvent.press(screen.getByRole('button', { name: 'Call CRC contact, +12025550101' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Call CRC contact, (202) 555-0101' }));
   await fireEvent.press(screen.getByRole('button', { name: 'Call Now' }));
   await waitFor(() => expect(openURL).toHaveBeenCalledWith('tel:+12025550101'));
   expect(openURL).toHaveBeenCalledTimes(1);
@@ -136,7 +173,7 @@ it('never dials on selection or cancel, and only dials after confirmation', asyn
 it('shows a useful message when the phone app cannot open', async () => {
   jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('unavailable'));
   await render(<ContactsScreen />);
-  await fireEvent.press(screen.getByRole('button', { name: 'Call CRC contact, +12025550101' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Call CRC contact, (202) 555-0101' }));
   await fireEvent.press(screen.getByRole('button', { name: 'Call Now' }));
   await waitFor(() => expect(screen.getByText(/Unable to open the phone app/)).toBeTruthy());
   expect(screen.getByRole('button', { name: 'Cancel' })).toBeTruthy();
@@ -145,14 +182,77 @@ it('shows a useful message when the phone app cannot open', async () => {
 it('restarts step numbers at each section', async () => {
   mockSteps.mockReturnValue(
     ready([
-      { id: 1, section: 'Workplace Violence', step_order: 1, title: 'Secure', body: 'Secure your area.' },
-      { id: 2, section: 'Workplace Violence', step_order: 2, title: 'Alert', body: 'Call BUPD.' },
-      { id: 3, section: 'Active Shooter', step_order: 3, title: 'Run', body: 'Escape if possible.' },
-      { id: 4, section: 'Active Shooter', step_order: 4, title: 'Hide', body: 'Find a place out of sight.' },
+      {
+        id: 1,
+        section: 'Workplace Violence',
+        step_order: 1,
+        title: 'Secure',
+        body: 'Secure your area.',
+        link: null,
+        contacts: [],
+      },
+      {
+        id: 2,
+        section: 'Workplace Violence',
+        step_order: 2,
+        title: 'Alert',
+        body: 'Call BUPD.',
+        link: null,
+        contacts: [],
+      },
+      {
+        id: 3,
+        section: 'Active Shooter',
+        step_order: 3,
+        title: 'Run',
+        body: 'Escape if possible.',
+        link: null,
+        contacts: [],
+      },
+      {
+        id: 4,
+        section: 'Active Shooter',
+        step_order: 4,
+        title: 'Hide',
+        body: 'Find a place out of sight.',
+        link: null,
+        contacts: [],
+      },
     ])
   );
   await render(<GuidanceScreen />);
   expect(screen.getAllByText(/^[0-9]+$/).map((number) => number.props.children)).toEqual([1, 2, 1, 2]);
+  expect(screen.getByRole('header', { name: 'Workplace Violence' })).toBeTruthy();
+  expect(screen.getByRole('header', { name: 'Active Shooter' })).toBeTruthy();
+});
+
+it('offers a button for each section that scrolls to it', async () => {
+  mockSteps.mockReturnValue(
+    ready([
+      {
+        id: 1,
+        section: 'Suspicious Package',
+        step_order: 1,
+        title: 'Do not touch',
+        body: 'Leave it.',
+        link: null,
+        contacts: [],
+      },
+      {
+        id: 2,
+        section: 'Telephoned Bomb Threat',
+        step_order: 2,
+        title: 'Do not hang up',
+        body: 'Stay calm.',
+        link: null,
+        contacts: [],
+      },
+    ])
+  );
+  await render(<GuidanceScreen />);
+  expect(screen.getByText('In this guide')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Jump to Suspicious Package' })).toBeTruthy();
+  await fireEvent.press(screen.getByRole('button', { name: 'Jump to Telephoned Bomb Threat' }));
 });
 
 it('lists emergencies in the order the database returns them (sort_order)', async () => {
