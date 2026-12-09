@@ -70,6 +70,20 @@ npm test
 npm run build:web
 ```
 
+### Offline data
+
+The app works without a connection. Every successful download from Supabase is saved on the phone, and a
+copy of the guidance, contacts and AEDs is built into the app (`frontend/src/data/offline-data.json`) for a
+first launch with no signal. When a request fails or takes more than 5 seconds, the screens show the newer
+of the two, with a "You're offline" banner. The map tiles still need a connection.
+
+After changing guidance, contacts or AEDs in Supabase, refresh the built-in copy and commit it:
+
+```bash
+cd frontend
+npm run offline-data
+```
+
 ## Current Status
 
 This is the initial skeleton. It includes:
@@ -82,7 +96,7 @@ The frontend also includes location permission handling, campus detection, manua
 and an AED directory with floor/room details and directions. A manual building choice is shared across
 screens for the current app session; it does not claim that GPS detected the building.
 
-Authentication, persistent offline caching, and automatic building-level detection are not implemented.
+Authentication and automatic building-level detection are not implemented.
 The current backend supplies AEDs and campus contacts; other building-specific resources need a data contract.
 
 See `frontend/SCREEN_TESTING.md` for device testing and demo instructions.

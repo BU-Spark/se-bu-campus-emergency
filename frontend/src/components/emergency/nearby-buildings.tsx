@@ -44,10 +44,12 @@ export function NearbyBuildings() {
   return (
     <View style={styles.card}>
       <Text accessibilityRole="header" style={styles.title}>
-        {far ? `${formatDistance(closest.meters)} from BU` : `Near ${closest.item.name}`}
+        {far ? `${formatDistance(closest.meters)} from BU` : 'BU buildings near you'}
       </Text>
       <Text style={styles.subtitle}>
-        {far ? 'The nearest BU building is marked on the map.' : 'Nearby BU buildings are marked in red.'}
+        {far
+          ? 'The nearest BU building is marked on the map.'
+          : `Closest: ${closest.item.name} · ${formatDistance(closest.meters)}`}
       </Text>
       <View>
         <NearbyMap center={location.coords} places={places.slice(0, PINNED)} fit={fit} />
@@ -90,15 +92,14 @@ export function NearbyBuildings() {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: '#fff',
-    borderWidth: 1,
-    borderColor: '#c8c8c8',
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 12,
     gap: 6,
-    marginBottom: 18,
+    marginBottom: 20,
+    boxShadow: '0px 1px 2px rgba(17, 24, 39, 0.06), 0px 4px 14px rgba(17, 24, 39, 0.05)',
   },
-  title: { color: '#2d2926', fontSize: 17, fontWeight: '800' },
-  subtitle: { color: '#5b5957', fontSize: 13, lineHeight: 18, marginBottom: 4 },
+  title: { color: '#111827', fontSize: 17, fontWeight: '800' },
+  subtitle: { color: '#6b7280', fontSize: 13, lineHeight: 18, marginBottom: 4 },
   expand: {
     position: 'absolute',
     top: 8,
@@ -112,7 +113,7 @@ const styles = StyleSheet.create({
     boxShadow: '0px 1px 4px #00000040',
     zIndex: 1,
   },
-  expandIcon: { color: '#2d2926', fontSize: 22, fontWeight: '700' },
+  expandIcon: { color: '#111827', fontSize: 22, fontWeight: '700' },
   sheet: { flex: 1, backgroundColor: '#fff' },
   sheetHeader: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16 },
   sheetCopy: { flex: 1 },

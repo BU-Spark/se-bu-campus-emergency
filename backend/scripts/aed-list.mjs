@@ -8,9 +8,9 @@ import { fileURLToPath } from 'node:url';
 export const supabaseDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'supabase');
 const csvPath = join(supabaseDir, 'data', 'aed-list.csv');
 
-// Preserve the spreadsheet's Non BU classification rather than assigning a BU campus.
-// Unknown site codes are still skipped and reported.
-const campusBySite = { CRC: 'CRC', FEN: 'FEN', BUMC: 'MED', 'Non BU': 'Non BU' };
+// Site codes in the spreadsheet → campus codes used by the app. Rows with other codes (e.g. 'Non BU')
+// are skipped and reported, so they can be checked with the client before being shown.
+const campusBySite = { CRC: 'CRC', FEN: 'FEN', BUMC: 'MED' };
 
 /** Minimal RFC 4180 CSV parser (handles quoted fields, escaped quotes, and commas inside quotes). */
 function parseCsv(text) {
@@ -116,8 +116,8 @@ export function readAedList() {
       sortOrder,
     });
   }
-  // Buildings requested by the client need not have an entry in the AED inventory.
-  // Include them in both geocoding and seed generation without inventing AED records.
+  // Buildings requested by the client that are not in the AED spreadsheet. Their AEDs are listed only
+  // when the client has confirmed the location; never add placeholder AEDs.
   const additional = JSON.parse(readFileSync(join(supabaseDir, 'data', 'additional-buildings.json'), 'utf8'));
   for (const building of additional) {
     if (!building.id || !building.name || !building.address || !['CRC', 'MED', 'FEN'].includes(building.campus)) {
@@ -129,6 +129,18 @@ export function readAedList() {
     }
     const { id, name, address, campus } = building;
     buildings.set(id, { id, name, address, campus });
+    for (const [index, aed] of (building.aeds ?? []).entries()) {
+      if (!aed.floor || typeof aed.room !== 'string' || !aed.note) throw new Error(`Invalid AED for ${id}`);
+      aeds.push({
+        // Without a room number the floor alone identifies it, e.g. 'met-1010-commonwealth-01'.
+        id: [id, aed.floor, aed.room].filter(Boolean).join('-'),
+        buildingId: id,
+        floor: aed.floor,
+        room: aed.room,
+        note: aed.note,
+        sortOrder: index + 1,
+      });
+    }
   }
   return { buildings, aeds, skipped };
 }

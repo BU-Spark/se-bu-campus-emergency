@@ -5,6 +5,7 @@
     "address": "1010 Commonwealth Avenue",
     "campus": "CRC",
     "source_url": "https://www.bu.edu/met/contact/",
-    "note": "Supplemental building; official facilities code, coordinates and AED locations have not been verified. ID is an application identifier, not a BU facilities code."
+    "note": "Supplemental building, not in the BU AED spreadsheet. ID is an application identifier, not a BU facilities code. AED location confirmed by the client with their MET contact (email, 2026-12-02); no room number was given.",
+    "aeds": [{ "floor": "01", "room": "", "note": "First floor lobby by the elevator" }]
   }
 ]

@@ -518,5 +518,13 @@
     "precision": "address",
     "match": "Boston University Brookline Campus, 43, Hawes Street, North Brookline, Brookline, Norfolk County, Massachusetts, 02215, United States",
     "source": "nominatim"
+  },
+  "met-1010-commonwealth": {
+    "address": "1010 Commonwealth Avenue",
+    "latitude": 42.351332,
+    "longitude": -71.120843,
+    "precision": "address",
+    "match": "1010, Commonwealth Avenue, Packard's Corner, Allston, Boston, Suffolk County, Massachusetts, 02215, United States",
+    "source": "nominatim"
   }
 }

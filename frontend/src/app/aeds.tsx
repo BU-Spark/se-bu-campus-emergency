@@ -5,7 +5,6 @@ import { DirectionsLink } from '@/components/emergency/contact-card';
 import { DataState, EmergencyScreen, ui } from '@/components/emergency/screen';
 import { useCurrentLocation } from '@/hooks/use-current-location';
 import { useAedBuildings } from '@/hooks/use-emergency-data';
-import { useSelectedBuilding } from '@/hooks/use-selected-building';
 import { byDistance, formatDistance } from '@/lib/nearby';
 import type { Aed, AedBuilding } from '@/services/emergency-data';
 
@@ -13,7 +12,6 @@ const campusTabs = [
   ['CRC', 'Charles River'],
   ['FEN', 'Fenway'],
   ['MED', 'Medical'],
-  ['Non BU', 'Non BU'],
 ] as const;
 type AedCampus = (typeof campusTabs)[number][0];
 
@@ -29,7 +27,8 @@ function AedRow({ aed }: { aed: Aed }) {
     <View style={styles.aed}>
       <Text style={styles.note}>{aed.location_note}</Text>
       <Text style={styles.detail}>
-        {formatFloor(aed.floor)} · Room {aed.room}
+        {formatFloor(aed.floor)}
+        {aed.room ? ` · Room ${aed.room}` : ''}
       </Text>
     </View>
   );
@@ -99,7 +98,6 @@ export default function AedScreen() {
 function AedDirectory({ buildingId }: { buildingId?: string }) {
   const query = useAedBuildings();
   const location = useCurrentLocation();
-  const { building: selectedBuilding } = useSelectedBuilding();
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const scrollFrame = useRef<ReturnType<typeof requestAnimationFrame> | undefined>(undefined);
   const didScroll = useRef(false);
@@ -115,10 +113,7 @@ function AedDirectory({ buildingId }: { buildingId?: string }) {
   // until they pick a campus themselves.
   const openedBuilding = query.data?.find((building) => building.id === buildingId);
   const detectedCampus = location.status === 'ready' ? location.campus : undefined;
-  const selectedCampus = campusTabs.find(([value]) => value === selectedBuilding?.campus)?.[0];
-  const campus: AedCampus =
-    chosenCampus ?? (openedBuilding?.campus as AedCampus) ?? selectedCampus ?? detectedCampus ?? 'CRC';
-  const currentBuilding = query.data?.find((item) => item.id === selectedBuilding?.id);
+  const campus: AedCampus = chosenCampus ?? (openedBuilding?.campus as AedCampus) ?? detectedCampus ?? 'CRC';
   const term = search.trim().toLowerCase();
   const matching = (query.data ?? []).filter(
     (building) =>
@@ -135,28 +130,11 @@ function AedDirectory({ buildingId }: { buildingId?: string }) {
       : matching.map((item) => ({ item }));
   const buildings: { item: AedBuilding; meters?: number }[] = sorted;
   return (
-    <EmergencyScreen back scrollRef={scrollRef}>
-      <Text accessibilityRole="header" style={ui.title}>
-        Find an AED
-      </Text>
+    <EmergencyScreen title="Find an AED" scrollRef={scrollRef}>
       <Text style={[ui.subtitle, styles.intro]}>
         Choose your campus, then tap your building to see where its defibrillators are.
         {location.status === 'ready' ? ' Closest buildings are listed first.' : ''}
       </Text>
-      {!query.loading && !query.error && currentBuilding && (
-        <View>
-          <Text accessibilityRole="header" style={styles.buildingName}>
-            AEDs in your selected building
-          </Text>
-          <BuildingCard key={`selected-${currentBuilding.id}`} building={currentBuilding} initiallyExpanded />
-          <Text style={styles.intro}>Browse other buildings below</Text>
-        </View>
-      )}
-      {!query.loading && !query.error && selectedBuilding && !currentBuilding && (
-        <Text style={ui.body}>
-          Your selected building is no longer in the directory. Use Edit to choose another building.
-        </Text>
-      )}
       <View style={styles.tabs}>
         {campusTabs.map(([value, label]) => (
           <Pressable
@@ -173,7 +151,7 @@ function AedDirectory({ buildingId }: { buildingId?: string }) {
       <TextInput
         accessibilityLabel="Search buildings"
         placeholder="Search building name or address"
-        placeholderTextColor="#75716e"
+        placeholderTextColor="#6b7280"
         value={search}
         onChangeText={setSearch}
         autoCorrect={false}
@@ -218,38 +196,51 @@ function AedDirectory({ buildingId }: { buildingId?: string }) {
 }
 const styles = StyleSheet.create({
   intro: { textAlign: 'left', marginBottom: 20 },
-  tabs: { flexDirection: 'row', borderRadius: 8, overflow: 'hidden', backgroundColor: '#e1e4e5', marginBottom: 14 },
-  tab: { flex: 1, padding: 12, minHeight: 50, justifyContent: 'center' },
-  activeTab: { backgroundColor: '#577e28' },
-  tabText: { color: '#363230', textAlign: 'center', fontWeight: '600', fontSize: 14 },
+  tabs: {
+    flexDirection: 'row',
+    gap: 4,
+    padding: 4,
+    borderRadius: 14,
+    backgroundColor: '#e5e7eb',
+    marginBottom: 14,
+  },
+  tab: {
+    flex: 1,
+    paddingHorizontal: 8,
+    paddingVertical: 10,
+    minHeight: 44,
+    borderRadius: 10,
+    justifyContent: 'center',
+  },
+  activeTab: { backgroundColor: '#cc0000' },
+  tabText: { color: '#374151', textAlign: 'center', fontWeight: '600', fontSize: 14 },
   activeTabText: { color: '#fff' },
   search: {
     backgroundColor: '#fff',
     borderWidth: 1,
-    borderColor: '#c8c8c8',
-    borderRadius: 8,
+    borderColor: '#e5e7eb',
+    borderRadius: 12,
     paddingHorizontal: 14,
     minHeight: 48,
     fontSize: 16,
-    color: '#2d2926',
+    color: '#111827',
     marginBottom: 16,
   },
   card: {
     backgroundColor: '#fff',
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#d6d4d3',
+    borderRadius: 14,
     marginBottom: 12,
     overflow: 'hidden',
+    boxShadow: '0px 1px 2px rgba(17, 24, 39, 0.06)',
   },
   buildingHeader: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, minHeight: 64 },
   buildingCopy: { flex: 1, gap: 4 },
-  buildingName: { color: '#2d2926', fontSize: 17, fontWeight: '700' },
-  count: { color: '#577e28', fontSize: 14, fontWeight: '700' },
-  distance: { color: '#aa2c3b', fontSize: 14, fontWeight: '600' },
-  chevron: { fontSize: 25, color: '#2d2926' },
-  aed: { borderTopWidth: 1, borderTopColor: '#e1e4e5', paddingHorizontal: 16, paddingVertical: 12, gap: 4 },
-  note: { color: '#363230', fontSize: 16, lineHeight: 22, fontWeight: '600' },
-  detail: { color: '#575350', fontSize: 14, lineHeight: 20 },
-  source: { color: '#75716e', fontSize: 12, marginTop: 8 },
+  buildingName: { color: '#111827', fontSize: 17, fontWeight: '700' },
+  count: { color: '#15803d', fontSize: 14, fontWeight: '700' },
+  distance: { color: '#b91c1c', fontSize: 14, fontWeight: '600' },
+  chevron: { fontSize: 22, color: '#6b7280' },
+  aed: { borderTopWidth: 1, borderTopColor: '#e5e7eb', paddingHorizontal: 16, paddingVertical: 12, gap: 4 },
+  note: { color: '#111827', fontSize: 16, lineHeight: 22, fontWeight: '600' },
+  detail: { color: '#6b7280', fontSize: 14, lineHeight: 20 },
+  source: { color: '#6b7280', fontSize: 12, marginTop: 8 },
 });

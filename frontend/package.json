@@ -3,6 +3,7 @@
   "main": "expo-router/entry",
   "version": "1.0.0",
   "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
     "@supabase/supabase-js": "^2.117.3",
     "expo": "^58.1.0",
     "expo-constants": "~58.0.16",
@@ -54,7 +55,8 @@
     "typecheck": "tsc --noEmit",
     "build:web": "expo export --platform web",
     "prepare": "cd .. && husky",
-    "gen:types": "cd ../backend && npx supabase gen types typescript --linked --schema public > ../frontend/src/types/database.types.ts && cd ../frontend && prettier --write src/types/database.types.ts"
+    "gen:types": "cd ../backend && npx supabase gen types typescript --linked --schema public > ../frontend/src/types/database.types.ts && cd ../frontend && prettier --write src/types/database.types.ts",
+    "offline-data": "node --env-file=.env scripts/update-offline-data.mjs && prettier --write src/data/offline-data.json"
   },
   "private": true,
   "lint-staged": {

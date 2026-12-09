@@ -77,7 +77,7 @@ export function useCallConfirmation() {
               accessibilityState={{ disabled: dialing }}
               disabled={dialing}
               onPress={call}
-              style={[ui.darkButton, styles.action, dialing && ui.pressed]}
+              style={[ui.darkButton, styles.callNow, styles.action, dialing && ui.pressed]}
             >
               <Text style={ui.helpText}>{dialing ? 'Opening…' : 'Call Now'}</Text>
             </Pressable>
@@ -91,7 +91,7 @@ export function useCallConfirmation() {
 const styles = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: '#00000080', justifyContent: 'center', padding: 24 },
   dialog: {
-    backgroundColor: '#f0f4f5',
+    backgroundColor: '#fff',
     borderRadius: 20,
     padding: 24,
     width: '100%',
@@ -100,14 +100,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
   },
-  modalIcon: { backgroundColor: '#a62b36', padding: 14, borderRadius: 30 },
-  confirmTitle: { color: '#a62b36', fontSize: 21, fontWeight: '800' },
-  selectedName: { color: '#2d2926', fontSize: 18, fontWeight: '600', textAlign: 'center' },
-  modalPhone: { color: '#363230', fontSize: 22 },
-  description: { color: '#575350', fontSize: 14, lineHeight: 20 },
+  modalIcon: { backgroundColor: '#cc0000', padding: 14, borderRadius: 30 },
+  confirmTitle: { color: '#b91c1c', fontSize: 21, fontWeight: '800' },
+  selectedName: { color: '#111827', fontSize: 18, fontWeight: '600', textAlign: 'center' },
+  modalPhone: { color: '#111827', fontSize: 22 },
+  description: { color: '#6b7280', fontSize: 14, lineHeight: 20 },
   actions: { width: '100%', flexDirection: 'row', gap: 12, marginTop: 10 },
   action: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
-  cancel: { backgroundColor: '#e0e3e7', borderRadius: 10, minHeight: 48, padding: 14 },
-  cancelText: { color: '#363230', fontSize: 16, fontWeight: '600' },
-  error: { color: '#a32332', fontSize: 14, lineHeight: 20 },
+  callNow: { backgroundColor: '#cc0000' },
+  cancel: { backgroundColor: '#f3f4f6', borderRadius: 12, minHeight: 48, padding: 14 },
+  cancelText: { color: '#374151', fontSize: 16, fontWeight: '600' },
+  error: { color: '#b91c1c', fontSize: 14, lineHeight: 20 },
 });

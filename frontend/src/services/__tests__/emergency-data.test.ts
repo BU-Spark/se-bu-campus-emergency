@@ -1,9 +1,18 @@
 import { supabase } from '@/lib/supabase';
-import { getAedBuildings, getContacts, getEmergencyTypes, getGuidanceSteps } from '@/services/emergency-data';
+import {
+  fetchAedBuildings,
+  fetchContacts,
+  fetchEmergencyTypes,
+  fetchGuidanceSteps,
+  getAedBuildings,
+  getContacts,
+  getEmergencyTypes,
+  getGuidanceSteps,
+} from '@/services/emergency-data';
 
 jest.mock('@/lib/supabase', () => ({ supabase: { from: jest.fn() } }));
 
-const mockFrom = supabase.from as jest.Mock;
+const mockFrom = supabase!.from as jest.Mock;
 
 type QueryResult = { data: unknown; error: { message: string } | null };
 
@@ -28,12 +37,12 @@ beforeEach(() => {
   mockFrom.mockReset();
 });
 
-describe('getEmergencyTypes', () => {
+describe('fetchEmergencyTypes', () => {
   it('returns emergency types ordered by sort_order', async () => {
     const rows = [{ id: 'fire', name: 'Fire', sort_order: 1 }];
     const query = mockQuery({ data: rows, error: null });
 
-    await expect(getEmergencyTypes()).resolves.toEqual(rows);
+    await expect(fetchEmergencyTypes()).resolves.toEqual(rows);
     expect(mockFrom).toHaveBeenCalledWith('emergency_types');
     expect(query.order).toHaveBeenCalledWith('sort_order', { ascending: true });
   });
@@ -41,11 +50,11 @@ describe('getEmergencyTypes', () => {
   it('throws a descriptive error when the request fails', async () => {
     mockQuery({ data: null, error: { message: 'network down' } });
 
-    await expect(getEmergencyTypes()).rejects.toThrow('Failed to load emergency types: network down');
+    await expect(fetchEmergencyTypes()).rejects.toThrow('Failed to load emergency types: network down');
   });
 });
 
-describe('getGuidanceSteps', () => {
+describe('fetchGuidanceSteps', () => {
   it('returns only the steps for the requested emergency type, in order', async () => {
     const step = { id: 1, section: null, step_order: 1, title: 'Alert', body: 'Call BUPD.', link: null };
     const contact = (id: string) => ({ id, name: id, description: '', phone: '911', address: null, campus: 'ALL' });
@@ -62,7 +71,7 @@ describe('getGuidanceSteps', () => {
       error: null,
     });
 
-    await expect(getGuidanceSteps('fire')).resolves.toEqual([
+    await expect(fetchGuidanceSteps('fire')).resolves.toEqual([
       { ...step, contacts: [contact('first'), contact('second')] },
     ]);
     expect(mockFrom).toHaveBeenCalledWith('guidance_steps');
@@ -73,11 +82,11 @@ describe('getGuidanceSteps', () => {
   it('includes the emergency type in the error message', async () => {
     mockQuery({ data: null, error: { message: 'timeout' } });
 
-    await expect(getGuidanceSteps('fire')).rejects.toThrow('Failed to load guidance for "fire": timeout');
+    await expect(fetchGuidanceSteps('fire')).rejects.toThrow('Failed to load guidance for "fire": timeout');
   });
 });
 
-describe('getContacts', () => {
+describe('fetchContacts', () => {
   it('returns contacts ordered by sort_order', async () => {
     const contact = {
       id: '911',
@@ -92,7 +101,7 @@ describe('getContacts', () => {
       error: null,
     });
 
-    await expect(getContacts()).resolves.toEqual([{ ...contact, emergencies: ['fire'] }]);
+    await expect(fetchContacts()).resolves.toEqual([{ ...contact, emergencies: ['fire'] }]);
     expect(mockFrom).toHaveBeenCalledWith('contacts');
     expect(query.order).toHaveBeenCalledWith('sort_order', { ascending: true });
   });
@@ -100,11 +109,11 @@ describe('getContacts', () => {
   it('throws a descriptive error when the request fails', async () => {
     mockQuery({ data: null, error: { message: 'permission denied' } });
 
-    await expect(getContacts()).rejects.toThrow('Failed to load contacts: permission denied');
+    await expect(fetchContacts()).rejects.toThrow('Failed to load contacts: permission denied');
   });
 });
 
-describe('getAedBuildings', () => {
+describe('fetchAedBuildings', () => {
   it('returns buildings with their AEDs in display order', async () => {
     const aed = (id: string, sort_order: number) => ({
       id,
@@ -128,7 +137,7 @@ describe('getAedBuildings', () => {
       error: null,
     });
 
-    const [building] = await getAedBuildings();
+    const [building] = await fetchAedBuildings();
     expect(building.aeds.map((a) => a.id)).toEqual(['a', 'b']);
     expect(mockFrom).toHaveBeenCalledWith('buildings');
     expect(query.select).toHaveBeenCalledWith(expect.stringContaining('aeds('));
@@ -139,6 +148,33 @@ describe('getAedBuildings', () => {
   it('throws a descriptive error when the request fails', async () => {
     mockQuery({ data: null, error: { message: 'network down' } });
 
-    await expect(getAedBuildings()).rejects.toThrow('Failed to load AED locations: network down');
+    await expect(fetchAedBuildings()).rejects.toThrow('Failed to load AED locations: network down');
+  });
+});
+
+describe('offline fallback', () => {
+  const failing = () => mockQuery({ data: null, error: { message: 'Network request failed' } });
+  beforeEach(() => jest.spyOn(console, 'warn').mockImplementation(() => undefined));
+  afterEach(() => jest.restoreAllMocks());
+
+  it('has built-in guidance for every emergency type', async () => {
+    failing();
+    const types = await getEmergencyTypes();
+    expect(types.length).toBeGreaterThan(0);
+    for (const type of types) {
+      failing();
+      expect((await getGuidanceSteps(type.id)).length).toBeGreaterThan(0);
+    }
+  });
+
+  it('always has 911 when the contacts request fails', async () => {
+    failing();
+    expect((await getContacts()).some((contact) => contact.phone === '911')).toBe(true);
+  });
+
+  it('has built-in AED locations', async () => {
+    failing();
+    const buildings = await getAedBuildings();
+    expect(buildings.flatMap((building) => building.aeds).length).toBeGreaterThan(100);
   });
 });
