@@ -1,71 +1,102 @@
-# Skeleton screen testing
+# Screen testing and demo guide
 
-Run commands from `frontend/` on branch `codex/frontend-building-integration`.
+This guide describes actions and expected behavior for the current application. It is a test procedure, not a completed test report.
 
-## Start the app
+## Setup
 
-1. Ensure `.env` exists with the URL and publishable key described in `.env.example`. Never commit `.env`.
-2. Run `npm install` if dependencies have not been installed.
-3. Run `npx expo start`, then open the project in a compatible Expo Go app using the QR code.
-4. If campus Wi-Fi prevents the phone from connecting, stop the server and run `npx expo start --tunnel`.
-5. For a browser preview, run `npm run web`. Browser preview does not verify native phone dialing.
+1. Check out the branch/commit being reviewed and record its SHA with `git rev-parse HEAD`.
+2. From `frontend/`, run `npm ci` and configure `.env` using [the root README](../README.md).
+3. For web, run `npx expo start --web --clear --port 8082` and open `http://localhost:8082`.
+4. For mobile, run `npx expo start` and connect a compatible Expo client. Use `--tunnel` if local network restrictions prevent connectivity.
+5. Use a dedicated test browser profile or app installation when clearing storage: it removes both welcome state and cached content.
 
-## Manual checklist
+Never place real emergency calls for testing or recording. Demonstrate confirmation and Cancel. For native dialer testing, use an isolated fixture with a number you control; do not change production emergency numbers.
 
-- Home: seven red-icon category cards, readable labels, centered final card; scroll if necessary. The help button remains outside the scrolling content.
-- Open each category: the title and instructions match the selected scenario. All backend instructions remain available, ordered by `step_order`.
-- Guidance: tap a step heading to collapse and expand it. Section headings distinguish different situations, such as the suspicious-package, email and telephone sections.
-- Back returns to the previous screen. Opening a detail URL directly still allows returning home.
-- Call for Help opens Contacts. Charles River Campus and Medical Campus tabs show their respective contacts; ALL-campus contacts appear in both.
-- Selecting a contact shows its name and number in a confirmation dialog. Cancel closes the dialog without invoking the phone app. Android Back should also dismiss the dialog.
-- Do not place a real emergency call for testing or recording. Demonstrate the confirmation dialog and Cancel. The automated test verifies Call Now using a mocked phone API and fictional numbers.
-- If a phone-call handler is unavailable, the confirmation dialog keeps the number visible and explains the failure.
-- With the app already loaded, interrupt network access and navigate to a screen that fetches data. Verify the error and Try again action; restore connectivity and retry. Network failures can take time to surface.
-- Check a small phone and larger system text: content should scroll without hiding instructions or the call-confirmation actions.
+## Welcome and navigation
+
+| Action | Expected behavior |
+| --- | --- |
+| Open with fresh storage | Welcome screen appears with Get started; location is requested after welcome completion |
+| Tap Get started | Home opens and completion is saved |
+| Reopen | Saved completion allows entry to home |
+| Browse home | Seven categories are selectable and Call for help is reachable |
+| Open each category | Header and instructions match the scenario; Back returns to the previous screen |
+| Open a guidance URL directly, then Back | Home remains reachable without previous navigation history |
+
+## Guidance and contacts
+
+- Inspect all seven categories: Fire, Medical, Hazardous Materials / Spill, Violence, Suspicious Package / Bomb Threat, Utilities, and Extreme Weather.
+- Instructions follow database `step_order`. Consecutive steps sharing a section form a card; displayed numbering restarts per section.
+- Multi-section guides show “In this guide”; tapping a section scrolls to it. Single-section guides omit that list.
+- Instructions remain visible; the old guidance collapse/expand interaction is not used.
+- Medical guidance includes Find an AED, which opens the directory.
+- Relevant steps show contact buttons. Shared contacts remain visible, and campus-specific contacts follow the detected campus. Unknown campus allows labeled alternatives.
+- Call for help from guidance opens scenario-specific contacts; from home it opens the general contacts screen.
+- Selecting a contact opens confirmation before dialing. Cancel does not call; check Android Back dismissal as well.
+- With a controlled test fixture, Call Now opens the dialer URI. With an unavailable handler, the number and failure message remain visible.
+
+## Location and map
+
+| Action | Expected behavior |
+| --- | --- |
+| Allow location | Summary updates; campus detection and nearby buildings use available location/building data |
+| Deny location | Guidance and contacts remain usable; Medical guidance still provides directory access |
+| Tap location summary to retry | Location refreshes, or settings open when permission cannot be requested again |
+| Use an off-campus position | Summary does not incorrectly claim the user is on campus |
+| Expand map | Pan and zoom are available; close returns to home |
+| Building marker → View AEDs | Directory selects the appropriate campus, brings the building into view, and expands it |
+| Return and select another building | The new destination replaces old search/filter/expansion state |
+
+The preview avoids panning gestures that compete with page scrolling. Web uses Leaflet/OpenStreetMap; mobile uses react-native-maps. Check both implementations. A nearby label is approximate, not indoor positioning.
+
+## AED directory
+
+- Search by building name/address; clear search to restore the list.
+- Switch Charles River, Fenway, and Medical tabs. There is no Non BU tab or manual building Save/Cancel flow.
+- With location available, inspect distance labels and ordering: distances refer to buildings and are straight-line estimates.
+- Expand/collapse building cards and inspect floor, supplied room, location note, and map link.
+- Search MET at 1010 Commonwealth Avenue. Verify Floor 1, “First floor lobby by the elevator”, and no invented room number.
+- Exercise no search results and a controlled building fixture without AED records. Missing information must not imply absence of an AED.
+- Open a map link: web opens Google Maps search, iOS offers Apple/Google Maps, and Android attempts its native handler with a web fallback.
+- Confirm browsing works without location permission.
+
+## Layout and accessibility
+
+Check small screens, large system text, keyboard visibility, scrolling, and accessibility labels. Instructions and confirmation actions should remain reachable. Native configuration is portrait; also check narrow/wide browser windows.
+
+## Offline checks
+
+### Saved content
+
+1. Open categories, guidance, contacts, and AED details online to cache responses.
+2. Disconnect the data network and trigger a fresh request by reopening a relevant route or restarting the app.
+3. After failure or the five-second timeout, verify saved/bundled information and “You're offline”.
+4. Check guidance, contacts, and AED details. Map tiles are not covered by the content fallback.
+5. Restore connectivity and trigger another request. A successful request refreshes the cache and clears the offline flag.
+
+### Bundled content without cached responses
+
+Use an installed test build able to launch without the development server. Clear its test storage, launch without a data connection, complete welcome, and inspect bundled guidance, contacts, and AEDs. A browser page or Expo preview that has not loaded its application code cannot demonstrate a cold offline launch simply by disconnecting the server.
+
+Use controlled fixtures or automated tests to inspect loading, empty, and error/retry states separately. A disconnected network normally activates content fallback rather than always showing an error screen.
 
 ## Automated checks
 
+From `frontend/`:
+
 ```sh
-npm test -- --runInBand
-npm run lint
+npm run lint -- --max-warnings 0
 npm run typecheck
+npm run test:coverage -- --ci --runInBand
+npm run build:web
 ```
 
-Screen tests mock the existing hooks and phone API. They cover category navigation, loading/error/retry states, instruction ordering and sections, collapse/expand, empty guidance, campus filtering, call cancellation, confirmed dialing and dialing failure. Existing service and hook tests remain in place.
+Tests cover welcome state, campus/location handling, distances and map navigation, AED search/expansion, guidance sections/contact links, call confirmation, data queries, and offline fallback. The guidance regression test checks that rendering a scenario does not request the category list again. Native APIs are mocked where appropriate.
+
+## Recording results
+
+For executed checks, record commit SHA, platform, device/browser, OS, Expo client/build version, date, action, observed result, and evidence. Include reproduction steps for failures. Keep automated results separate from interactive observations.
 
 ## Demo sequence
 
-Home -> Fire -> collapse and expand an instruction -> Call for Help -> switch campuses -> select a contact -> show confirmation -> Cancel -> Back.
-
-## Building and AED flow
-
-- Deny location permission: Home and emergency guidance must still work. Use Edit or Choose building to open the directory.
-- Search by name, address, or campus code. Selecting a row is a draft; Cancel must leave the previous building unchanged.
-- Save a building: its name and address appear in the shared header, explicitly labeled Manually selected.
-- Open Find an AED: the selected building's AED details are expanded first, with floor, room, location note, and a directions link.
-- Browse another campus or search another building without changing the saved building.
-- Choose a Medical Campus building and open Contacts: the Medical Campus tab should be selected. Guidance should also use the selected campus for its contact cards.
-- Clear the manual selection: the header returns to GPS status. Selection lasts for the current app session, not across restarts.
-- Test empty results, directory request failure, and retry. A building with no AED entries must say so rather than imply an AED exists.
-
-## Real-device acceptance record (not yet executed by the coding agent)
-
-Record device model, OS, Expo Go version, date, and pass/fail separately for iOS and Android:
-
-| Check | iOS | Android |
-| --- | --- | --- |
-| Home, seven scenarios, Back navigation | Pending | Pending |
-| Guidance expansion and complete content | Pending | Pending |
-| Location denied and manual building selection | Pending | Pending |
-| Selected building AEDs and directions | Pending | Pending |
-| Call confirmation and Cancel / Android Back | Pending | Pending |
-| Confirm opens dialer with a controlled, non-emergency test number | Pending | Pending |
-| Small screen, large text, keyboard, portrait/landscape | Pending | Pending |
-
-Never place real emergency calls for testing. Use a dedicated test fixture with a number you control
-to check native dialer integration; do not change production emergency contact numbers.
-
-GPS currently identifies a campus, not an exact building. Offline caching, onboarding, authentication,
-and content editing are not implemented. No general building-resource table is supplied: this UI shows
-available AEDs, directions, and campus contacts. The BU wordmark and vector icons approximate the
-supplied Figma screenshots; exact exported assets were not provided.
+Welcome → Get started → home/location → expanded map → building marker → View AEDs → building details → search MET → Medical guidance → Find an AED → multi-section guide → section navigation → Call for help → confirmation → Cancel. Demonstrate offline content using the procedure above without placing a call.

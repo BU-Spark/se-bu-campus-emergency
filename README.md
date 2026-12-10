@@ -1,102 +1,141 @@
 # BU Campus Emergency Guidance App
 
-A mobile app that gives the Boston University community clear, step-by-step emergency guidance
-(fire, medical, severe weather, evacuation, and more), quick access to emergency contacts, and
-location-aware safety resources such as AED locations.
+A React Native application for the Boston University community, built for **BU Campus Planning and Operations** through **BU Spark! DS 519, Fall 2026**. It brings emergency instructions, contacts, campus buildings, and AED locations into one interface on mobile and web.
 
-Built for **BU Campus Planning and Operations** as a Spark! DS 519 project (Fall 2026). Guidance content
-comes from existing BU emergency plans and protocols ([BU EHS Emergency Communications](https://www.bu.edu/ehs/emergency-communications/)).
+## Features
 
-## Tech Stack
+- First-launch welcome screen with a saved completion state.
+- Seven emergency categories: Fire, Medical, Hazardous Materials / Spill, Violence, Suspicious Package / Bomb Threat, Utilities, and Extreme Weather.
+- Guidance grouped into sections, with an “In this guide” list for section navigation.
+- Foreground location permission handling, campus detection, and a location summary. Guidance remains accessible without location permission.
+- An expandable nearby-building map. A building's “View AEDs” action opens, scrolls to, and expands its AED directory entry.
+- Building search, Charles River / Fenway / Medical filters, distance labels, floor/room details, and external map links.
+- Scenario- and campus-specific contacts, contact buttons within guidance, and confirmation before opening the dialer.
+- Offline guidance, contacts, and AED records using saved data or a bundled snapshot, with a “You're offline” banner.
 
-| Layer          | Technology                                           |
-| -------------- | ---------------------------------------------------- |
-| Mobile app     | React Native, Expo (SDK 57), Expo Router, TypeScript |
-| Backend        | Supabase (Postgres)                                  |
-| Authentication | Clerk (planned, not part of the initial skeleton)    |
-| Tooling        | ESLint, Prettier, Jest, Husky, GitHub Actions        |
+MET (1010 Commonwealth Avenue) has an AED entry for the **first floor lobby by the elevator**, with no supplied room number. Non BU records are excluded from the maintained AED seed, and there is no Non BU tab. Automatic location information replaces the former manual building picker. AED entry points are the map and Medical guidance.
 
-## Running Locally
+## Technology and architecture
 
-### Prerequisites
+| Layer | Implementation |
+| --- | --- |
+| Frontend | React Native, Expo SDK 58, Expo Router, TypeScript |
+| UI | React Native components and StyleSheet; shared screen styles and icons |
+| Location | expo-location, campus boundaries, and distance utilities |
+| Maps | react-native-maps on mobile; Leaflet and OpenStreetMap tiles on web |
+| Backend | Supabase PostgreSQL and generated Data API, through the Supabase JavaScript client |
+| Local storage | AsyncStorage for welcome state and cached content; bundled JSON fallback |
+| Quality tools | Jest, React Native Testing Library, ESLint, Prettier, TypeScript, Husky, GitHub Actions |
 
-- Node.js 22 (the version in `.nvmrc`; run `nvm use` if you use nvm)
-- The Expo Go app on your phone, or an iOS or Android simulator
+Screens call hooks, which use `frontend/src/services/emergency-data.ts` to read Supabase tables and associated contacts. Successful responses are cached; failed or timed-out requests fall back to local content. There is no separate custom HTTP API server or ORM in this repository.
 
-### Setup
+Users do not need an account or login to read content. Database migrations define public read policies through Row Level Security. Administration happens outside the app through the database maintenance workflow.
 
-The app lives in the `frontend` folder, so install and run everything from there:
+## Repository guide
 
-```bash
-git clone https://github.com/BU-Spark/se-bu-campus-emergency.git
+| Path | Purpose |
+| --- | --- |
+| `frontend/src/app/` | Home, welcome, guidance, contacts, and AED routes |
+| `frontend/src/components/emergency/` | Shared screens, map components, contact UI, and screen tests |
+| `frontend/src/hooks/` | Location, welcome state, and data-loading hooks |
+| `frontend/src/lib/` | Campus, distance, maps, phone, offline, and Supabase utilities |
+| `frontend/src/services/` | Database queries and application data shapes |
+| `frontend/src/types/database.types.ts` | Generated database types |
+| `frontend/src/data/offline-data.json` | Bundled content snapshot |
+| `backend/supabase/migrations/` | Versioned schema |
+| `backend/supabase/data/` | AED CSV, supplemental buildings, and coordinates |
+| `backend/supabase/seed.sql` | Guidance, contacts, and their associations |
+| `backend/supabase/seeds/aeds.sql` | Generated building/AED seed |
+| `backend/scripts/` | Parsing, geocoding, and seed generation |
+| `dataset-documentation/README.md` | Sources, dictionaries, transformations, and data maintenance |
+
+## Run locally
+
+### 1. Prerequisites and checkout
+
+Use Node.js **22.20.0**, pinned in `.nvmrc`, and npm. Mobile previews need an Expo Go client compatible with this SDK or a compatible development build. The iOS simulator requires macOS; Windows users can use a physical iPhone, Android, or web.
+
+```sh
+git clone --branch dev https://github.com/BU-Spark/se-bu-campus-emergency.git
 cd se-bu-campus-emergency/frontend
-npm install
+npm ci
 ```
 
-Copy the example environment file:
+For a PR, check out its branch before installing dependencies. Run each command separately and continue only after it succeeds.
 
-```bash
-cp .env.example .env
+### 2. Configure Supabase
+
+From `frontend/`, copy `.env.example` to `.env`. In PowerShell:
+
+```powershell
+Copy-Item .env.example .env
 ```
 
-Then fill in the values in `frontend/.env`:
+On macOS/Linux use `cp .env.example .env`. Fill in:
 
+```dotenv
+EXPO_PUBLIC_SUPABASE_URL=your-project-url
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
 ```
-EXPO_PUBLIC_SUPABASE_URL=your-supabase-url
-EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
+
+Get these values from the project's Supabase dashboard or request access from its maintainer. These variables are included in the client application: never use a service-role key or other secret. Do not commit `.env`. See [backend setup](backend/README.md) to initialize a database.
+
+### 3. Start the app
+
+For web:
+
+```sh
+npx expo start --web --clear --port 8082
 ```
 
-Find them in the Supabase dashboard under Project Settings → API Keys, or ask a team member.
-Use the publishable key, never the secret key. Never commit `.env`.
+Open `http://localhost:8082`. For mobile:
 
-### Start the app
-
-From the `frontend` folder:
-
-```bash
+```sh
 npx expo start
 ```
 
-Scan the QR code with Expo Go on your phone, or press `i` for the iOS simulator or `a` for Android.
+Scan the QR code with a compatible Expo client, or use the Android/iOS CLI options with the appropriate emulator/simulator. The device must reach the development server. If local network restrictions prevent this, try `npx expo start --tunnel`.
 
-### Checks
+### Windows installation troubleshooting
 
-From the `frontend` folder, these are the same checks CI runs:
+An `EPERM unlink` error for a `.node` file during `npm ci` usually means another process holds a dependency open. Stop Expo with Ctrl+C, close VS Code, and retry from an independent PowerShell window. If necessary, restart Windows and install before reopening the editor. Retain `package-lock.json`; start Expo only after installation succeeds.
 
-```bash
-npm run lint
+## Checks and web output
+
+From `frontend/`:
+
+```sh
+npm run lint -- --max-warnings 0
 npm run typecheck
-npm test
+npm run test:coverage -- --ci --runInBand
 npm run build:web
 ```
 
-### Offline data
+Web export writes static output to `frontend/dist/`. GitHub Actions runs lint/type checking, unit tests, and the web build. Tests mock device APIs where appropriate. See [screen testing](frontend/SCREEN_TESTING.md) for interactive procedures and a demo sequence.
 
-The app works without a connection. Every successful download from Supabase is saved on the phone, and a
-copy of the guidance, contacts and AEDs is built into the app (`frontend/src/data/offline-data.json`) for a
-first launch with no signal. When a request fails or takes more than 5 seconds, the screens show the newer
-of the two, with a "You're offline" banner. The map tiles still need a connection.
+## Data and offline maintenance
 
-After changing guidance, contacts or AEDs in Supabase, refresh the built-in copy and commit it:
+See [dataset documentation](dataset-documentation/README.md) for sources, fields, and update rules, and [backend documentation](backend/README.md) for database setup.
 
-```bash
-cd frontend
+Successful content requests are cached. If a request fails or exceeds five seconds, the app chooses the newer of the device's cached response and bundled snapshot. This covers guidance, contacts, and AED records, not map tiles. A subsequent successful request clears the offline flag. Phone calls depend on device capabilities and available calling service.
+
+After changing content in Supabase, regenerate its bundled copy from `frontend/`:
+
+```sh
 npm run offline-data
+git diff -- src/data/offline-data.json
 ```
 
-## Current Status
+Review and commit the JSON with the related update. The exporter uses the two Supabase environment variables above; keep its query shapes aligned with `src/services/emergency-data.ts`.
 
-This is the initial skeleton. It includes:
+## Maintenance guide
 
-- A home screen listing emergency types
-- A guidance screen with step-by-step instructions for each emergency
-- A contacts screen with a confirmation popup before calling
-
-The frontend also includes location permission handling, campus detection, manual building selection,
-and an AED directory with floor/room details and directions. A manual building choice is shared across
-screens for the current app session; it does not claim that GPS detected the building.
-
-Authentication and automatic building-level detection are not implemented.
-The current backend supplies AEDs and campus contacts; other building-specific resources need a data contract.
-
-See `frontend/SCREEN_TESTING.md` for device testing and demo instructions.
+- Use `dev` as the integration baseline and open focused PRs.
+- Start UI changes in `src/app/` and `components/emergency/screen.tsx`.
+- For map-to-AED navigation, inspect `nearby-buildings.tsx`, the platform-specific map components, and `src/app/aeds.tsx`.
+- Maintain source data and the database together, then refresh the offline snapshot. Do not hand-edit generated AED SQL or invent missing AED locations.
+- Preserve the contact-association block inside the guidance seed transaction.
+- Coordinates and distances are approximate. Distances are straight-line distances to buildings, not walking routes or indoor AED positions. External map links search for an address.
+- Nearby-building information does not prove which building/floor a user occupies. Missing AED information does not establish that no AED exists.
+- The app provides reference guidance and contacts; it does not dispatch responders or send emergency alerts.
+- Keep editor configuration, dependencies, build output, and credentials out of commits.
