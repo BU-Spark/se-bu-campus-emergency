@@ -145,6 +145,16 @@ it('shows an empty state for a scenario without instructions', async () => {
   expect(screen.getByText('No guidance is available for this category.')).toBeTruthy();
 });
 
+it('renders guidance without requesting the emergency category list', async () => {
+  mockTypes.mockImplementation(() => {
+    throw new Error('Guidance must not fetch the category list');
+  });
+  await render(<GuidanceScreen />);
+  expect(screen.getByRole('header', { name: 'Fire' })).toBeTruthy();
+  expect(screen.getByText('First body')).toBeTruthy();
+  expect(mockTypes).not.toHaveBeenCalled();
+});
+
 it('filters contacts by campus while keeping shared contacts', async () => {
   await render(<ContactsScreen />);
   expect(screen.getByText('CRC contact')).toBeTruthy();

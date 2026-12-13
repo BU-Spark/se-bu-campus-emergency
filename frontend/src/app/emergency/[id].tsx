@@ -6,7 +6,7 @@ import { ContactCard } from '@/components/emergency/contact-card';
 import { emergencyPresentation } from '@/components/emergency/icon';
 import { DataState, EmergencyScreen, ui } from '@/components/emergency/screen';
 import { useCurrentLocation } from '@/hooks/use-current-location';
-import { useEmergencyTypes, useGuidanceSteps } from '@/hooks/use-emergency-data';
+import { useGuidanceSteps } from '@/hooks/use-emergency-data';
 import { campuses, type Campus } from '@/lib/campus';
 import type { ContactInfo, GuidanceStep } from '@/services/emergency-data';
 
@@ -85,14 +85,13 @@ export default function GuidanceScreen() {
   const params = useLocalSearchParams<{ id: string | string[] }>();
   const id = (Array.isArray(params.id) ? params.id[0] : params.id) ?? '';
   const query = useGuidanceSteps(id);
-  const types = useEmergencyTypes();
   const location = useCurrentLocation();
   const { requestCall, confirmation } = useCallConfirmation();
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const sectionTops = useRef<Record<number, number>>({});
   const campus = location.status === 'ready' ? location.campus : undefined;
   const presentation = emergencyPresentation(id);
-  const name = types.data?.find((type) => type.id === id)?.name ?? presentation.label ?? 'Emergency guidance';
+  const name = presentation.label ?? 'Emergency guidance';
   const steps = query.data ?? [];
   // step_order is the order across the whole emergency; each section is one card and its steps are
   // numbered from 1, so "Active Shooter" reads Run 1, Hide 2, Fight 3 rather than 5, 6, 7.
