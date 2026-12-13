@@ -1,133 +1,141 @@
-This is a template for Spark! DS 519 projects. It has pre-configured eslint.config.mjs - ([`ESLint`](https://eslint.org/)) and .prettierrc - ([`Prettier`](https://prettier.io/)) to reflect industry standard development guidelines.
+# BU Campus Emergency Guidance App
 
-## Setting Up Your Developer Experience
+A React Native application for the Boston University community, built for **BU Campus Planning and Operations** through **BU Spark! DS 519, Fall 2026**. It brings emergency instructions, contacts, campus buildings, and AED locations into one interface on mobile and web.
 
-To get the most out of ESLint and Prettier, It is recommended to make the changes to you IDE:
+## Features
 
-#### Add this code to your _.vscode/settings.json_
+- First-launch welcome screen with a saved completion state.
+- Seven emergency categories: Fire, Medical, Hazardous Materials / Spill, Violence, Suspicious Package / Bomb Threat, Utilities, and Extreme Weather.
+- Guidance grouped into sections, with an “In this guide” list for section navigation.
+- Foreground location permission handling, campus detection, and a location summary. Guidance remains accessible without location permission.
+- An expandable nearby-building map. A building's “View AEDs” action opens, scrolls to, and expands its AED directory entry.
+- Building search, Charles River / Fenway / Medical filters, distance labels, floor/room details, and external map links.
+- Scenario- and campus-specific contacts, contact buttons within guidance, and confirmation before opening the dialer.
+- Offline guidance, contacts, and AED records using saved data or a bundled snapshot, with a “You're offline” banner.
 
-```json
-{
-  "editor.formatOnSave": true,
-  "[javascript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  }
-}
+MET (1010 Commonwealth Avenue) has an AED entry for the **first floor lobby by the elevator**, with no supplied room number. Non BU records are excluded from the maintained AED seed, and there is no Non BU tab. Automatic location information replaces the former manual building picker. AED entry points are the map and Medical guidance.
+
+## Technology and architecture
+
+| Layer | Implementation |
+| --- | --- |
+| Frontend | React Native, Expo SDK 58, Expo Router, TypeScript |
+| UI | React Native components and StyleSheet; shared screen styles and icons |
+| Location | expo-location, campus boundaries, and distance utilities |
+| Maps | react-native-maps on mobile; Leaflet and OpenStreetMap tiles on web |
+| Backend | Supabase PostgreSQL and generated Data API, through the Supabase JavaScript client |
+| Local storage | AsyncStorage for welcome state and cached content; bundled JSON fallback |
+| Quality tools | Jest, React Native Testing Library, ESLint, Prettier, TypeScript, Husky, GitHub Actions |
+
+Screens call hooks, which use `frontend/src/services/emergency-data.ts` to read Supabase tables and associated contacts. Successful responses are cached; failed or timed-out requests fall back to local content. There is no separate custom HTTP API server or ORM in this repository.
+
+Users do not need an account or login to read content. Database migrations define public read policies through Row Level Security. Administration happens outside the app through the database maintenance workflow.
+
+## Repository guide
+
+| Path | Purpose |
+| --- | --- |
+| `frontend/src/app/` | Home, welcome, guidance, contacts, and AED routes |
+| `frontend/src/components/emergency/` | Shared screens, map components, contact UI, and screen tests |
+| `frontend/src/hooks/` | Location, welcome state, and data-loading hooks |
+| `frontend/src/lib/` | Campus, distance, maps, phone, offline, and Supabase utilities |
+| `frontend/src/services/` | Database queries and application data shapes |
+| `frontend/src/types/database.types.ts` | Generated database types |
+| `frontend/src/data/offline-data.json` | Bundled content snapshot |
+| `backend/supabase/migrations/` | Versioned schema |
+| `backend/supabase/data/` | AED CSV, supplemental buildings, and coordinates |
+| `backend/supabase/seed.sql` | Guidance, contacts, and their associations |
+| `backend/supabase/seeds/aeds.sql` | Generated building/AED seed |
+| `backend/scripts/` | Parsing, geocoding, and seed generation |
+| `dataset-documentation/README.md` | Sources, dictionaries, transformations, and data maintenance |
+
+## Run locally
+
+### 1. Prerequisites and checkout
+
+Use Node.js **22.20.0**, pinned in `.nvmrc`, and npm. Mobile previews need an Expo Go client compatible with this SDK or a compatible development build. The iOS simulator requires macOS; Windows users can use a physical iPhone, Android, or web.
+
+```sh
+git clone --branch dev https://github.com/BU-Spark/se-bu-campus-emergency.git
+cd se-bu-campus-emergency/frontend
+npm ci
 ```
 
-#### Download these VSCode extensions:
+For a PR, check out its branch before installing dependencies. Run each command separately and continue only after it succeeds.
 
-- [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
-- [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+### 2. Configure Supabase
 
-## Getting Started
+From `frontend/`, copy `.env.example` to `.env`. In PowerShell:
 
-This template uses Next.js. If you havent used Next before or need more information, take a look here:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-To run the development server:
-
-```bash
-npm run dev
+```powershell
+Copy-Item .env.example .env
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the result. Do not use Microsoft Edge 🤮
+On macOS/Linux use `cp .env.example .env`. Fill in:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```dotenv
+EXPO_PUBLIC_SUPABASE_URL=your-project-url
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+```
 
-## Testing Your Application
+Get these values from the project's Supabase dashboard or request access from its maintainer. These variables are included in the client application: never use a service-role key or other secret. Do not commit `.env`. See [backend setup](backend/README.md) to initialize a database.
 
-This template comes pre-configured with a robust testing setup to help you ensure code quality and maintainability. We use [Jest](https://jestjs.io/) as the testing framework and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for testing React components.
+### 3. Start the app
 
-<details>
-  <summary><strong>Key Testing Features & Configuration</strong></summary>
+For web:
 
-#### Integrated Tools
+```sh
+npx expo start --web --clear --port 8082
+```
 
-- **Jest:** A delightful JavaScript Testing Framework with a focus on simplicity. It works out of the box for most Next.js projects.
-- **React Testing Library (RTL):** Provides light-weight utility functions on top of `react-dom` and `react-dom/test-utils`, in a way that encourages better testing practices. Its primary guiding principle is: _"The more your tests resemble the way your software is used, the more confidence they can give you."_
-- **`@testing-library/jest-dom`:** Custom Jest matchers to extend Jest with useful assertions for DOM states (e.g., `toBeInTheDocument()`, `toHaveClass()`).
+Open `http://localhost:8082`. For mobile:
 
-#### Configuration Files
+```sh
+npx expo start
+```
 
-- **`jest.config.ts`:** The main configuration file for Jest. It defines how Jest discovers and runs your tests, what environment to use (e.g., `jsdom` for browser-like environment), and any transformations needed (e.g., using `ts-node` for TypeScript).
-- **`jest.setup.ts`:** This file is run before each test suite. It's used for global test setup, such as importing `@testing-library/jest-dom` to make its matchers available in all tests, or for setting up global mocks (like the `window.matchMedia` mock included in this template).
+Scan the QR code with a compatible Expo client, or use the Android/iOS CLI options with the appropriate emulator/simulator. The device must reach the development server. If local network restrictions prevent this, try `npx expo start --tunnel`.
 
-#### Test File Location
+### Windows installation troubleshooting
 
-- Tests are co-located with the components or modules they are testing. For example, tests for `MyComponent.tsx` would typically be in a file named `MyComponent.test.tsx` within the same directory. This makes it easy to find and manage tests alongside the code they cover. Our `jest.config.ts` is set up to discover these `*.test.tsx` (and `*.test.ts`) files.
+An `EPERM unlink` error for a `.node` file during `npm ci` usually means another process holds a dependency open. Stop Expo with Ctrl+C, close VS Code, and retry from an independent PowerShell window. If necessary, restart Windows and install before reopening the editor. Retain `package-lock.json`; start Expo only after installation succeeds.
 
-</details>
+## Checks and web output
 
-<details>
-  <summary><strong>Running Tests</strong></summary>
+From `frontend/`:
 
-You can run your tests using the following npm scripts:
+```sh
+npm run lint -- --max-warnings 0
+npm run typecheck
+npm run test:coverage -- --ci --runInBand
+npm run build:web
+```
 
-- **`npm test`**: Runs all tests once. This is also the command used by the automated pre-commit and pre-push hooks.
-  ```bash
-  npm test
-  ```
-- **`npm run test:watch`**: Runs tests in watch mode. Jest will re-run tests related to changed files, which is very useful during development.
-  ```bash
-  npm run test:watch
-  ```
-- **`npm run test:coverage`**: Runs all tests and generates a code coverage report. This helps you see what percentage of your codebase is covered by tests. The report will be generated in a `coverage/` directory.
-  ```bash
-  npm run test:coverage
-  ```
-  </details>
+Web export writes static output to `frontend/dist/`. GitHub Actions runs lint/type checking, unit tests, and the web build. Tests mock device APIs where appropriate. See [screen testing](frontend/SCREEN_TESTING.md) for interactive procedures and a demo sequence.
 
-<details>
-  <summary><strong>Automated Testing with Husky</strong></summary>
+## Data and offline maintenance
 
-To maintain code quality and prevent regressions, this template uses [Husky](https://typicode.github.io/husky/) to manage Git hooks. The following hooks are configured:
+See [dataset documentation](dataset-documentation/README.md) for sources, fields, and update rules, and [backend documentation](backend/README.md) for database setup.
 
-- **`pre-commit`**: Before any commit is finalized, this hook runs:
+Successful content requests are cached. If a request fails or exceeds five seconds, the app chooses the newer of the device's cached response and bundled snapshot. This covers guidance, contacts, and AED records, not map tiles. A subsequent successful request clears the offline flag. Phone calls depend on device capabilities and available calling service.
 
-  1.  `npx lint-staged`: Lints and formats staged files (`*.{js,jsx,ts,tsx}`) using ESLint and Prettier.
-  2.  `npm test`: Runs the entire test suite.
-      If either linting/formatting fails or any test fails, the commit will be aborted, allowing you to fix the issues before committing.
+After changing content in Supabase, regenerate its bundled copy from `frontend/`:
 
-- **`pre-push`**: Before any push to a remote repository, this hook runs:
-  1.  `npm test`: Runs the entire test suite.
-      If any test fails, the push will be aborted.
+```sh
+npm run offline-data
+git diff -- src/data/offline-data.json
+```
 
-This ensures that your codebase remains well-formatted, lint-free, and that all tests are passing before changes are shared or integrated.
+Review and commit the JSON with the related update. The exporter uses the two Supabase environment variables above; keep its query shapes aligned with `src/services/emergency-data.ts`.
 
-</details>
+## Maintenance guide
 
-<details>
-  <summary><strong>Testing Philosophy</strong></summary>
-
-- **Focus on User Behavior:** Write tests that verify the functionality of your components from a user's perspective. React Testing Library encourages this by providing utilities to query and interact with the DOM in a way similar to how a user would.
-- **Unit & Integration Tests:** Aim for a healthy mix of unit tests (testing individual functions or components in isolation) and integration tests (testing how multiple components work together).
-- **Confidence, Not Coverage Alone:** While code coverage is a useful metric, the primary goal of testing is to give you confidence that your application works as expected. Prioritize tests that cover critical user flows and complex logic.
-- **Readable and Maintainable Tests:** Write clear, concise, and well-structured tests. Like your application code, test code should also be maintainable.
-</details>
-
-## Managing Environment Variables
-
-Properly managing environment variables is crucial for security and for configuring your application differently across various environments (development, testing, production). Next.js has built-in support for environment variables.
-
-- **Key File: `.env.local`**: Use this for your local development. It **must** be added to `.gitignore` to protect sensitive information like API keys.
-- **Client-Side Variables**: To expose a variable to the browser, prefix it with `NEXT_PUBLIC_` (e.g., `NEXT_PUBLIC_ANALYTICS_ID`). These are accessible via `process.env.NEXT_PUBLIC_YOUR_VARIABLE`. **Never store secrets in `NEXT_PUBLIC_` variables.**
-- **Server-Side Variables**: Variables without the `NEXT_PUBLIC_` prefix (e.g., `DATABASE_URL`) are only available server-side via `process.env.YOUR_VARIABLE`.
-- **Best Practice: `.env.example`**: Create an `.env.example` file in your project root. This file should list all environment variables your application needs, with placeholder values. It **should be committed to version control** as a template for other developers.
-
-For more comprehensive details, refer to the [official Next.js documentation on environment variables](https://nextjs.org/docs/pages/building-your-application/configuring/environment-variables).
-
-## Adding Additional Tech
-
-Most projects will require the use of other technologies. Below are a few guides and recommedations for integrating commonly used software into your Next.js project.
-
-- [Next.js Setup w/ Prisma](https://www.dhiwise.com/post/the-ultimate-guide-to-next-js-prisma-setup)
-- [Emotion & Next.js](https://www.dhiwise.com/post/implementing-nextjs-emotions-in-your-project) - Emotion is the default CSS-in JS library for all new Spark! projects. Use Emotion instead of styled-components, as styled-components is not as easily compatible with Server Side Rendering, or Typed CSS variables. Emotion is also more readily compatible with a wide array of component libraries.
-- [Clerk Setup w/ Next.js](https://clerk.com/docs/quickstarts/nextjs) - Clerk will be the default user authentication software for all new Spark! projects. Please reach out to Omar for creating and retrieving API keys for your project. Do NOT use firebase/auth even if your project uses Firestore.
-- ### Component Libraries
-  All new projects will be required to use a [design system](https://www.figma.com/blog/design-systems-101-what-is-a-design-system/) You will receive designs from your DS488 design team which will utilize a design kit. Use the corresponding component library to implement those designs on the front end of your project.
+- Use `dev` as the integration baseline and open focused PRs.
+- Start UI changes in `src/app/` and `components/emergency/screen.tsx`.
+- For map-to-AED navigation, inspect `nearby-buildings.tsx`, the platform-specific map components, and `src/app/aeds.tsx`.
+- Maintain source data and the database together, then refresh the offline snapshot. Do not hand-edit generated AED SQL or invent missing AED locations.
+- Preserve the contact-association block inside the guidance seed transaction.
+- Coordinates and distances are approximate. Distances are straight-line distances to buildings, not walking routes or indoor AED positions. External map links search for an address.
+- Nearby-building information does not prove which building/floor a user occupies. Missing AED information does not establish that no AED exists.
+- The app provides reference guidance and contacts; it does not dispatch responders or send emergency alerts.
+- Keep editor configuration, dependencies, build output, and credentials out of commits.
