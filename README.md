@@ -132,6 +132,8 @@ Review and commit the JSON with the related update. The exporter uses the two Su
 
 ### Web (Railway)
 
+**Live site:** https://se-bu-campus-emergency-production.up.railway.app
+
 The Expo web export is deployed on Railway as a Docker service. `frontend/Dockerfile` builds the web bundle with `npm run build:web` and serves `dist/` through nginx, using `frontend/deploy/default.conf.template` for client-side route fallback and a `/healthz` health check. The service builds from `dev` with Root Directory `/frontend` and needs the two `EXPO_PUBLIC_SUPABASE_*` variables set as service variables. These values are embedded in the bundle at build time, so changing them requires a redeploy. Full service settings, verification steps, and troubleshooting are in [frontend/RAILWAY_DEPLOYMENT.md](frontend/RAILWAY_DEPLOYMENT.md).
 
 ### Mobile
