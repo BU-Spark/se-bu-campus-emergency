@@ -128,6 +128,31 @@ git diff -- src/data/offline-data.json
 
 Review and commit the JSON with the related update. The exporter uses the two Supabase environment variables above; keep its query shapes aligned with `src/services/emergency-data.ts`.
 
+## Deployment
+
+### Web (Railway)
+
+**Live site:** https://se-bu-campus-emergency-production.up.railway.app
+
+The Expo web export is deployed on Railway as a Docker service. `frontend/Dockerfile` builds the web bundle with `npm run build:web` and serves `dist/` through nginx, using `frontend/deploy/default.conf.template` for client-side route fallback and a `/healthz` health check. The service builds from `dev` with Root Directory `/frontend` and needs the two `EXPO_PUBLIC_SUPABASE_*` variables set as service variables. These values are embedded in the bundle at build time, so changing them requires a redeploy. Full service settings, verification steps, and troubleshooting are in [frontend/RAILWAY_DEPLOYMENT.md](frontend/RAILWAY_DEPLOYMENT.md).
+
+### Mobile
+
+There are no App Store or Play Store builds yet. On iOS and Android the app runs through Expo Go or a development build (see [Run locally](#run-locally)). EAS Build and store submission are not configured.
+
+### Database
+
+Supabase hosts the database and Data API. Schema changes go through `backend/supabase/migrations/`, and content is seeded with `npx supabase db push --include-seed`. See [backend/README.md](backend/README.md) and [dataset documentation](dataset-documentation/README.md#update-workflow).
+
+## Known issues
+
+- **BU Alert integration is not implemented.** It is blocked pending access from the client. The app provides reference guidance and contacts only; it does not receive or send emergency alerts.
+- **Physical device testing is not fully signed off.** Frontend flows on real iOS and Android devices still need a final pass; follow [frontend/SCREEN_TESTING.md](frontend/SCREEN_TESTING.md).
+- **Map tiles need a network connection.** Offline mode covers guidance, contacts, and AED records, but not the map.
+- **No offline support on a first web visit.** The web build has no service worker, so offline fallback only applies after content has loaded once.
+- **No authentication or in-app content editing.** Clerk was planned but not implemented. Content is maintained directly in Supabase.
+- **Location is approximate.** Distances are straight-line estimates to buildings, and building detection does not identify the user's floor or exact building.
+
 ## Maintenance guide
 
 - Use `dev` as the integration baseline and open focused PRs.
