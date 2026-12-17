@@ -11,7 +11,8 @@ ARG EXPO_PUBLIC_SUPABASE_URL
 ARG EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 RUN test -n "$EXPO_PUBLIC_SUPABASE_URL" && \
     test -n "$EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY" && \
-    npm run build:web
+    npm run build:web && \
+    npm run test:smoke
 
 FROM nginx:stable-alpine AS runtime
 ENV PORT=8080

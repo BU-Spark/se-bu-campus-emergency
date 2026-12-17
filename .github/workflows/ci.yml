@@ -7,6 +7,7 @@ on:
       - main
       - version-2
       - 'ci/**'
+      - codex/ci-web-smoke
   pull_request:
     branches:
       - main
@@ -95,6 +96,20 @@ jobs:
         env:
           EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
           EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: Verify exported pages and JavaScript
+        run: npm run test:smoke
+
+      - name: Test Railway Nginx routes locally
+        run: |
+          docker run -d --name web-smoke -p 127.0.0.1:8080:8080 \
+            -e PORT=8080 -e 'NGINX_ENVSUBST_FILTER=^PORT$' \
+            -v "$PWD/dist:/usr/share/nginx/html:ro" \
+            -v "$PWD/deploy/default.conf.template:/etc/nginx/templates/default.conf.template:ro" \
+            nginx:stable-alpine
+          trap 'docker logs web-smoke; docker rm -f web-smoke' EXIT
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/healthz
+          npm run test:smoke -- http://127.0.0.1:8080
 
       - name: Upload build output
         uses: actions/upload-artifact@v4

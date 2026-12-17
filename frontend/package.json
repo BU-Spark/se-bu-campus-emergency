@@ -54,6 +54,8 @@
     "test:coverage": "jest --coverage",
     "typecheck": "tsc --noEmit",
     "build:web": "expo export --platform web",
+    "test:smoke": "node scripts/smoke-web.mjs",
+    "test:ci": "npm run lint -- --max-warnings 0 && npm run typecheck && npm run test:coverage -- --ci --runInBand && npm run build:web && npm run test:smoke",
     "prepare": "cd .. && husky",
     "gen:types": "cd ../backend && npx supabase gen types typescript --linked --schema public > ../frontend/src/types/database.types.ts && cd ../frontend && prettier --write src/types/database.types.ts",
     "offline-data": "node --env-file=.env scripts/update-offline-data.mjs && prettier --write src/data/offline-data.json"
