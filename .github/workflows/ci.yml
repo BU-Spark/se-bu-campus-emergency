@@ -1,4 +1,4 @@
-name: Node.js CI
+name: cicd test
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
       - main
       - version-2
       - 'ci/**'
-      - codex/ci-web-smoke
+      - cicd-test
   pull_request:
     branches:
       - main
@@ -108,7 +108,9 @@ jobs:
             -v "$PWD/deploy/default.conf.template:/etc/nginx/templates/default.conf.template:ro" \
             nginx:stable-alpine
           trap 'docker logs web-smoke; docker rm -f web-smoke' EXIT
-          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/healthz
+          # Docker can reset connections while Nginx is still rendering its configuration.
+          curl -fsS --retry 20 --retry-all-errors --retry-delay 1 --max-time 3 \
+            --retry-max-time 30 http://127.0.0.1:8080/healthz
           npm run test:smoke -- http://127.0.0.1:8080
 
       - name: Upload build output

@@ -145,7 +145,11 @@ The command stops at the first failure. It checks lint, TypeScript, Jest with
 coverage, Expo web export and the exported HTML and JavaScript. To check an
 existing export alone, run `npm run test:smoke` inside `frontend`.
 
-In GitHub Actions, open **Node.js CI** for the pushed branch or PR. The build
+Push to `cicd-test` to run tests independently of the Railway deployment on
+`dev`. In GitHub Actions, select the **cicd test** run for that commit.
+Use **Re-run all jobs** to repeat the same test without pushing changes.
+To test newer changes from `dev`, merge `origin/dev` into `cicd-test` and push.
+The build
 job also runs the export behind a temporary Nginx container with the Railway
 template. It checks the health endpoint, page bundles, deep links and missing
 assets. Successful runs publish `coverage-report` and `web-build` artifacts.
