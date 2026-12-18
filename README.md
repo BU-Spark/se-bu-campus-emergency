@@ -130,6 +130,41 @@ Review and commit the JSON with the related update. The exporter uses the two Su
 
 ## Deployment
 
+### Automated web checks
+
+Use the Node version in `.nvmrc`. Run these commands from the repository root.
+Skip `npm ci` when dependencies are already installed and the lockfile is unchanged.
+
+```sh
+cd frontend
+npm ci
+npm run test:ci
+```
+
+The command stops at the first failure. It checks lint, TypeScript, Jest with
+coverage, Expo web export and the exported HTML and JavaScript. To check an
+existing export alone, run `npm run test:smoke` inside `frontend`.
+
+Push to `cicd-test` to run tests independently of the Railway deployment on
+`dev`. In GitHub Actions, select the **cicd test** run for that commit.
+Use **Re-run all jobs** to repeat the same test without pushing changes.
+To test newer changes from `dev`, merge `origin/dev` into `cicd-test` and push.
+The build
+job also runs the export behind a temporary Nginx container with the Railway
+template. It checks the health endpoint, page bundles, deep links and missing
+assets. Successful runs publish `coverage-report` and `web-build` artifacts.
+
+The Railway Dockerfile checks the export before packaging it. Railway controls
+deployment separately. After deployment, verify the running service from
+`frontend` with this read-only command.
+
+```sh
+npm run test:smoke -- https://se-bu-campus-emergency-production.up.railway.app
+```
+
+The HTTP checks verify what the server returns. For interactive map, permission
+and device checks, follow [screen testing](frontend/SCREEN_TESTING.md).
+
 ### Web (Railway)
 
 **Live site:** https://se-bu-campus-emergency-production.up.railway.app
